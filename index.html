@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>제미나이 Gems로 만드는 활동지 웹앱 | 초등 교사 연수</title>
+<title>제미나이 스킬과 앱스크립트로 만드는 활동지 웹앱 | 초등 교사 연수</title>
 <!--
 =====================================================================
-  제미나이 Gems로 만드는 활동지 웹앱 — 60분 연수용 인터랙티브 프레젠테이션
+  제미나이 스킬과 앱스크립트로 만드는 활동지 웹앱 — 60분 연수용 인터랙티브 프레젠테이션
 =====================================================================
   [파일 구조]
    1) <style>   0.디자인 토큰 → 1.무대/슬라이드 공통 → 2.공통 컴포넌트 → 3.슬라이드별 스타일 → 4.컨트롤 UI → 5.모션 줄이기
@@ -16,15 +16,15 @@
   [수정 방법]
    - 슬라이드 추가/삭제 : <section class="slide" data-title="제목"> … </section> 블록을 복사하거나 지우면 됩니다. 쪽 번호는 자동.
    - 어두운 배경 슬라이드 : class="slide dark"
-   - 단계별 표시        : 나중에 보여 줄 요소에 class="step" 추가 → 문서 순서대로 하나씩 나타납니다.
+   - 단계별 표시        : class="step" 요소는 슬라이드가 열리면 한꺼번에 나타납니다(클릭 불필요).
                           단계가 진행되면 슬라이드에 st1, st2 … 클래스가 붙으므로 CSS로 연동 애니메이션을 걸 수 있습니다.
    - 숫자 카운트업      : <span class="count" data-to="12">12</span>  ※ 텍스트에도 최종 값을 그대로 적어 두세요.
    - 색상 변경          : 아래 :root 의 --navy-*, --blue-* 값만 바꾸면 전체에 반영됩니다.
    - 퀴즈 문항          : <script> 안의 QUIZ 배열을 수정하세요.
 
-  [디자인]  하단 컨트롤의 기본/클레이/글래스 버튼 또는 T 키로 전환 (선택은 브라우저에 기억됨). 스타일은 <style> 6번 구역.
-  [단축키]  → ↓ Space PageDown: 다음   ← ↑ Shift+Space PageUp: 이전   Home/End: 처음/끝   F: 전체화면   M: 모션 줄이기   T: 디자인 바꾸기
-  [주소]    파일명.html#5  → 5번 슬라이드로 바로 이동 (#5-2 는 5번 슬라이드의 2단계까지 표시). 새로고침해도 위치가 유지됩니다.
+  [디자인]  흰 바탕, 먹색 글씨, 주황 포인트 하나, Pretendard. 포인트 색은 7번 구역의 --accent 값을 바꾸면 됩니다.
+  [단축키]  → ↓ Space PageDown: 다음   ← ↑ Shift+Space PageUp: 이전   Home/End: 처음/끝   F: 전체화면   E: 글 직접 고치기(Esc 종료)
+  [주소]    파일명.html#5  → 5번 슬라이드로 바로 이동 새로고침해도 위치가 유지됩니다.
 
   [외부 리소스]  Pretendard 웹폰트(jsDelivr CDN) 1개 — 선택 사항. 오프라인이면 맑은 고딕/Apple SD Gothic Neo로 자동 대체됩니다.
 =====================================================================
@@ -33,11 +33,11 @@
 <style>
 /* ================= 0. 디자인 토큰 ================= */
 :root{
-  --navy-950:#061022; --navy-900:#0A1A33; --navy-800:#0F2547; --navy-700:#16325E; --navy-600:#1F4277;
-  --blue-700:#1D4ED8; --blue-600:#2563EB; --blue-500:#3B82F6; --blue-400:#60A5FA; --blue-200:#BFDBFE; --blue-100:#DBEAFE; --blue-50:#EFF6FF;
-  --white:#FFFFFF; --paper:#F6F9FD; --ink:#0B1A33; --body:#33435C; --muted:#5F6F86; --line:#D7E2F0;
+  --navy-950:#111111; --navy-900:#1B1B1B; --navy-800:#222222; --navy-700:#3A3A3A; --navy-600:#555555;
+  --blue-700:#B23A06; --blue-600:#D9480F; --blue-500:#E8590C; --blue-400:#BDBDB6; --blue-200:#DDDDD8; --blue-100:#F1F1EF; --blue-50:#F7F7F5;
+  --white:#FFFFFF; --paper:#FFFFFF; --ink:#222222; --body:#3A3A3A; --muted:#6B6B6B; --line:#D9D9D4;
   --bad:#DC2626; --bad-bg:#FEF2F2;
-  --stage:#030A16;
+  --stage:#111;
   --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -53,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 #deck.back .slide.active.in{animation-name:enterB}
 @keyframes enterF{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
 @keyframes enterB{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
-.slide.dark{background:radial-gradient(1100px 700px at 82% 18%,rgba(37,99,235,.38) 0%,transparent 62%),linear-gradient(140deg,var(--navy-950),var(--navy-800));color:#fff}
+.slide.dark{background:var(--navy-800);color:#fff}
 
 .sh{flex:none}
 .kicker{margin:0;font-size:24px;font-weight:700;letter-spacing:.01em;color:var(--blue-600)}
@@ -81,31 +81,31 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 
 /* ================= 2. 공통 컴포넌트 ================= */
 .col{display:flex;flex-direction:column}
-.pill{display:inline-flex;align-items:center;align-self:flex-start;padding:6px 18px;border-radius:999px;font-size:22px;font-weight:700;background:var(--blue-100);color:var(--blue-700);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;align-self:flex-start;padding:6px 18px;border-radius:6px;font-size:22px;font-weight:700;background:var(--blue-100);color:var(--blue-700);white-space:nowrap}
 .pill.navy{background:var(--navy-800);color:#fff}
-.pill.gray{background:#E6ECF4;color:#4A5A72}
-.num{flex:none;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--navy-800);color:#fff;font-weight:800;font-size:26px}
-.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px 32px}
+.pill.gray{background:#E9EAE6;color:#555A56}
+.num{flex:none;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:6px;background:var(--navy-800);color:#fff;font-weight:800;font-size:26px}
+.card{background:#fff;border:2px solid var(--line);border-radius:6px;padding:30px 32px}
 .mono{font-family:var(--mono)}
-.codebox{margin:0;background:var(--navy-900);color:#DBEAFE;border-radius:14px;padding:20px 24px;font-family:var(--mono);font-size:21px;line-height:1.55;white-space:pre;overflow:hidden}
-.codebox .c{color:#7DA2D6}
-.codebox .k{color:#93C5FD}
+.codebox{margin:0;background:var(--navy-900);color:#F1F1EF;border-radius:6px;padding:20px 24px;font-family:var(--mono);font-size:21px;line-height:1.55;white-space:pre;overflow:hidden}
+.codebox .c{color:#9A9A94}
+.codebox .k{color:#C9C9C3}
 
-.mock{background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 22px 50px rgba(15,37,71,.10);overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:0}
+.mock{background:#fff;border:2px solid var(--line);border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.10);overflow:hidden;display:flex;flex-direction:column;position:relative;min-height:0}
 .mk-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 28px;height:68px;background:var(--blue-50);border-bottom:2px solid var(--line);font-size:24px;color:var(--navy-800)}
 .mk-bar.navy{background:var(--navy-800);color:#fff;border-color:var(--navy-800)}
 .mk-bar span{font-size:20px;color:var(--muted)}
 .mk-bar.navy span{color:var(--blue-200)}
 .mk-body{padding:26px 28px;display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
 .fld small{display:block;font-size:20px;color:var(--muted);font-weight:600;margin-bottom:8px}
-.box{min-height:58px;padding:13px 18px;border-radius:14px;border:2px solid var(--line);background:var(--paper);font-size:23px;color:var(--ink);line-height:1.4;transition:border-color .3s,background .3s,box-shadow .3s}
-.pbtn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:58px;padding:0 28px;border-radius:14px;background:var(--blue-600);color:#fff;font-size:23px;font-weight:700;white-space:nowrap}
-.pbtn.sm{height:46px;font-size:19px;padding:0 18px;border-radius:12px}
+.box{min-height:58px;padding:13px 18px;border-radius:6px;border:2px solid var(--line);background:var(--paper);font-size:23px;color:var(--ink);line-height:1.4;transition:border-color .3s,background .3s,box-shadow .3s}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:58px;padding:0 28px;border-radius:6px;background:var(--blue-600);color:#fff;font-size:23px;font-weight:700;white-space:nowrap}
+.pbtn.sm{height:46px;font-size:19px;padding:0 18px;border-radius:6px}
 .pbtn.wide{align-self:stretch}
 
 .steplist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.steplist li{display:flex;gap:22px;align-items:flex-start;padding:16px 20px;border-radius:18px;border:2px solid transparent;transition:opacity .5s var(--ease),transform .5s var(--ease),background .3s,border-color .3s}
-.steplist li.now{background:#fff;border-color:var(--blue-200);box-shadow:0 10px 26px rgba(37,99,235,.10)}
+.steplist li{display:flex;gap:22px;align-items:flex-start;padding:16px 20px;border-radius:6px;border:2px solid transparent;transition:opacity .5s var(--ease),transform .5s var(--ease),background .3s,border-color .3s}
+.steplist li.now{background:#fff;border-color:var(--blue-200);box-shadow:0 10px 26px rgba(0,0,0,.10)}
 .steplist b{display:block;font-size:29px;line-height:1.3;color:var(--navy-900)}
 .steplist p{margin:6px 0 0;font-size:22px;line-height:1.45;color:var(--body)}
 .hl{box-shadow:0 0 0 4px var(--blue-200);border-color:var(--blue-500)!important;background:#fff!important}
@@ -113,7 +113,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 /* ================= 3. 슬라이드별 스타일 ================= */
 /* --- S1 표지: 키네틱 타이포그래피 --- */
 .cover{justify-content:center;padding:0 170px}
-.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(147,197,253,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.08) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 72% 38%,#000 0%,transparent 68%);mask-image:radial-gradient(ellipse at 72% 38%,#000 0%,transparent 68%);pointer-events:none}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 72% 38%,#000 0%,transparent 68%);mask-image:radial-gradient(ellipse at 72% 38%,#000 0%,transparent 68%);pointer-events:none}
 .slide.in .cover-grid{animation:fadeIn 1.8s ease both}
 .kinetic{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.06;perspective:900px}
 .kt-line{display:block;font-size:82px;color:var(--blue-200)}
@@ -123,18 +123,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .slide.in .kt-line.big .ch{animation-name:chInBig;animation-duration:.9s;animation-delay:calc(var(--i) * 80ms + .75s)}
 @keyframes chIn{from{opacity:0;transform:translateY(42px);filter:blur(6px)}}
 @keyframes chInBig{0%{opacity:0;transform:translateY(60%) scale(.86) rotateX(-65deg);filter:blur(12px)}60%{opacity:1;filter:blur(0)}}
-.kt-under{width:760px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--blue-600),var(--blue-400));margin:30px 0 46px;transform-origin:left center}
+.kt-under{width:760px;height:12px;border-radius:6px;background:var(--blue-400);margin:30px 0 46px;transform-origin:left center}
 .slide.in .kt-under{animation:grow .9s var(--ease) 1.45s both}
 @keyframes grow{from{transform:scaleX(0)}}
 .cover-sub{margin:0;font-size:36px;line-height:1.5;color:rgba(255,255,255,.84)}
 .cover-chips{display:flex;gap:14px;list-style:none;padding:0;margin:46px 0 0}
-.cover-chips li{font-size:23px;font-weight:600;padding:10px 22px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+.cover-chips li{font-size:23px;font-weight:600;padding:10px 22px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
 
 /* --- S2 목차 --- */
 .toc{flex-direction:column;justify-content:center}
 .toc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:24px 40px}
-.toc-list li{display:flex;align-items:center;gap:30px;padding:34px 38px;background:#fff;border:2px solid var(--line);border-radius:22px}
-.toc-list .tn{flex:none;display:inline-grid;place-items:center;width:72px;height:72px;border-radius:18px;background:var(--navy-800);color:#fff;font-size:36px;font-weight:800}
+.toc-list li{display:flex;align-items:center;gap:30px;padding:34px 38px;background:#fff;border:2px solid var(--line);border-radius:6px}
+.toc-list .tn{flex:none;display:inline-grid;place-items:center;width:72px;height:72px;border-radius:6px;background:var(--navy-800);color:#fff;font-size:36px;font-weight:800}
 .toc-list li:nth-child(4) .tn,.toc-list li:nth-child(5) .tn{background:var(--blue-600)}
 .toc-list div{flex:1;min-width:0}
 .toc-list b{display:block;font-size:38px;line-height:1.25;color:var(--navy-900);letter-spacing:-.02em}
@@ -146,66 +146,66 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .pt:last-child{border-bottom:0}
 .pt p{margin:12px 0 0;font-size:34px;line-height:1.45;color:var(--navy-900);font-weight:600}
 .morph-stage{position:relative;flex:0 0 820px}
-.morph{position:absolute;left:50%;top:50%;width:520px;height:640px;transform:translate(-50%,-50%) rotate(-2.5deg);background:#fff;border:1px solid #E3E9F2;border-radius:4px;box-shadow:0 26px 60px rgba(15,37,71,.16);overflow:hidden;transition:width .9s var(--ease),height .9s var(--ease),border-radius .9s var(--ease),transform .9s var(--ease)}
+.morph{position:absolute;left:50%;top:50%;width:520px;height:640px;transform:translate(-50%,-50%) rotate(-2.5deg);background:#fff;border:1px solid #E3E9F2;border-radius:4px;box-shadow:0 26px 60px rgba(0,0,0,.16);overflow:hidden;transition:width .9s var(--ease),height .9s var(--ease),border-radius .9s var(--ease),transform .9s var(--ease)}
 .m-bar{height:0;opacity:0;display:flex;align-items:center;gap:10px;padding:0 24px;background:var(--navy-800);color:#fff;font-size:20px;font-weight:600;transition:height .7s var(--ease) .2s,opacity .5s .3s}
 .m-bar i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.35)}
 .m-bar span{margin-left:10px}
 .m-in{padding:48px 46px;display:flex;flex-direction:column;gap:16px;transition:padding .8s var(--ease)}
 .m-title{font-size:34px;font-weight:800;color:var(--navy-900);text-align:center;transition:text-align .1s}
 .m-row label{display:block;font-size:22px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.m-field{height:46px;border-bottom:3px solid #C9D3E0;font-size:23px;display:flex;align-items:center;padding:0 4px;color:transparent;transition:all .8s var(--ease)}
-.m-btn{height:0;opacity:0;border-radius:14px;background:var(--blue-600);color:#fff;font-size:23px;font-weight:700;display:grid;place-items:center;transition:height .7s var(--ease) .3s,opacity .5s .4s}
-.st1 .morph{width:760px;height:600px;border-radius:24px;transform:translate(-50%,-50%) rotate(0)}
+.m-field{height:46px;border-bottom:3px solid #C9CCC6;font-size:23px;display:flex;align-items:center;padding:0 4px;color:transparent;transition:all .8s var(--ease)}
+.m-btn{height:0;opacity:0;border-radius:6px;background:var(--blue-600);color:#fff;font-size:23px;font-weight:700;display:grid;place-items:center;transition:height .7s var(--ease) .3s,opacity .5s .4s}
+.st1 .morph{width:760px;height:600px;border-radius:6px;transform:translate(-50%,-50%) rotate(0)}
 .st1 .m-bar{height:60px;opacity:1}
 .st1 .m-in{padding:30px 40px}
 .st1 .m-title{text-align:left}
-.st1 .m-field{height:56px;border:2px solid var(--blue-100);border-radius:12px;background:var(--blue-50);padding:0 18px;color:var(--ink)}
+.st1 .m-field{height:56px;border:2px solid var(--blue-100);border-radius:6px;background:var(--blue-50);padding:0 18px;color:var(--ink)}
 .st1 .m-btn{height:58px;opacity:1}
-.m-badge{position:absolute;right:0;bottom:4px;display:flex;align-items:center;gap:14px;padding:16px 24px;border-radius:18px;background:var(--navy-800);color:#fff;font-size:23px;font-weight:700;box-shadow:0 18px 40px rgba(10,26,51,.28);opacity:0;transform:translateY(20px) scale(.95);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.m-badge{position:absolute;right:0;bottom:4px;display:flex;align-items:center;gap:14px;padding:16px 24px;border-radius:6px;background:var(--navy-800);color:#fff;font-size:23px;font-weight:700;box-shadow:0 18px 40px rgba(10,26,51,.28);opacity:0;transform:translateY(20px) scale(.95);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .m-badge .grid9{display:grid;grid-template-columns:repeat(3,12px);gap:3px}
 .m-badge .grid9 i{width:12px;height:9px;background:var(--blue-400);border-radius:2px}
 .st2 .m-badge{opacity:1;transform:none}
 
 /* --- S4 Gem 개념 모핑 --- */
 .gem-stage{position:relative;flex:0 0 860px}
-.bub{position:absolute;left:30px;width:660px;padding:20px 26px;border-radius:22px 22px 22px 6px;background:#fff;border:2px solid var(--line);font-size:23px;line-height:1.45;color:var(--body);transition:transform .8s var(--ease),opacity .6s var(--ease)}
+.bub{position:absolute;left:30px;width:660px;padding:20px 26px;border-radius:6px 6px 6px 6px;background:#fff;border:2px solid var(--line);font-size:23px;line-height:1.45;color:var(--body);transition:transform .8s var(--ease),opacity .6s var(--ease)}
 .bub .tagc{display:inline-block;font-size:17px;font-weight:700;color:var(--muted);background:#EEF2F7;border-radius:8px;padding:2px 10px;margin-bottom:6px}
 .b1{top:20px}.b2{top:190px;left:90px}.b3{top:360px;left:60px}
 .st1 .b1{transform:translate(110px,170px) scale(.35);opacity:0}
 .st1 .b2{transform:translate(50px,0) scale(.35);opacity:0}
 .st1 .b3{transform:translate(80px,-170px) scale(.35);opacity:0}
-.gemcard{position:absolute;left:100px;top:150px;width:640px;padding:34px 36px;border-radius:30px;background:linear-gradient(135deg,var(--navy-800),var(--blue-700));color:#fff;opacity:0;transform:scale(.6);transition:transform .7s var(--ease) .3s,opacity .5s .3s;box-shadow:0 26px 60px rgba(29,78,216,.30)}
+.gemcard{position:absolute;left:100px;top:150px;width:640px;padding:34px 36px;border-radius:6px;background:var(--navy-800);color:#fff;opacity:0;transform:scale(.6);transition:transform .7s var(--ease) .3s,opacity .5s .3s;box-shadow:0 26px 60px rgba(29,78,216,.30)}
 .st1 .gemcard{opacity:1;transform:none}
 .st2 .gemcard{transform:translateY(-120px);transition-delay:0s}
 .gem-ico{width:64px;height:64px;position:relative;margin-bottom:16px}
-.gem-ico::before{content:"";position:absolute;inset:8px;background:linear-gradient(135deg,#fff,var(--blue-200));transform:rotate(45deg);border-radius:10px}
+.gem-ico::before{content:"";position:absolute;inset:8px;background:linear-gradient(135deg,#fff,var(--blue-200));transform:rotate(45deg);border-radius:6px}
 .gemcard h3{margin:0;font-size:36px;line-height:1.3}
 .gemcard p{margin:10px 0 0;font-size:22px;color:var(--blue-200)}
-.ask{position:absolute;right:20px;top:400px;max-width:620px;padding:18px 24px;border-radius:22px 22px 6px 22px;background:var(--blue-600);color:#fff;font-size:24px;line-height:1.4;opacity:0;transform:translateY(20px);transition:all .6s var(--ease) .25s}
+.ask{position:absolute;right:20px;top:400px;max-width:620px;padding:18px 24px;border-radius:6px 6px 6px 6px;background:var(--blue-600);color:#fff;font-size:24px;line-height:1.4;opacity:0;transform:translateY(20px);transition:all .6s var(--ease) .25s}
 .reply{position:absolute;left:100px;top:520px;display:flex;gap:10px;opacity:0;transform:translateY(20px);transition:all .6s var(--ease) .6s}
-.reply span{font-family:var(--mono);font-size:21px;padding:10px 16px;border-radius:12px;background:#fff;border:2px solid var(--blue-200);color:var(--navy-800)}
+.reply span{font-family:var(--mono);font-size:21px;padding:10px 16px;border-radius:6px;background:#fff;border:2px solid var(--blue-200);color:var(--navy-800)}
 .st2 .ask,.st2 .reply{opacity:1;transform:none}
 
 /* --- S5 Gem 구성요소 --- */
 .parts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:stretch}
-.part{display:flex;flex-direction:column;gap:14px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px 28px}
+.part{display:flex;flex-direction:column;gap:14px;background:#fff;border:2px solid var(--line);border-radius:6px;padding:30px 28px}
 .part h3{margin:8px 0 0;font-size:40px;color:var(--navy-900)}
 .part p{margin:0;font-size:27px;line-height:1.5;color:var(--body)}
-.part .today{margin-top:auto;padding:18px 20px;border-radius:14px;background:var(--blue-50);font-size:24px;line-height:1.45;color:var(--navy-800)}
+.part .today{margin-top:auto;padding:18px 20px;border-radius:6px;background:var(--blue-50);font-size:24px;line-height:1.45;color:var(--navy-800)}
 .part .today b{display:block;font-size:19px;color:var(--blue-700);margin-bottom:4px}
 .part.key{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100)}
 
 /* --- S6 오늘 만들 Gem --- */
-.profile{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:32px;padding:56px 64px;margin:auto 0}
-.big-gem{width:300px;height:300px;border-radius:40px;background:linear-gradient(140deg,var(--navy-800),var(--blue-600));display:grid;place-items:center;position:relative}
-.big-gem::before{content:"";width:130px;height:130px;background:linear-gradient(135deg,#fff,var(--blue-200));transform:rotate(45deg);border-radius:22px}
+.profile{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:6px;padding:56px 64px;margin:auto 0}
+.big-gem{width:300px;height:300px;border-radius:6px;background:var(--navy-800);display:grid;place-items:center;position:relative}
+.big-gem::before{content:"";width:130px;height:130px;background:linear-gradient(135deg,#fff,var(--blue-200));transform:rotate(45deg);border-radius:6px}
 .big-gem span{position:absolute;bottom:24px;font-size:20px;font-weight:700;color:var(--blue-100)}
 .pf-name{margin:0;font-size:56px;font-weight:800;letter-spacing:-.03em;color:var(--navy-900);line-height:1.2}
 .pf-role{margin:18px 0 28px;font-size:28px;line-height:1.55;color:var(--body);padding-left:22px;border-left:5px solid var(--blue-500)}
 .pf-rows{display:grid;grid-template-columns:150px 1fr;gap:16px 20px;align-items:center;font-size:25px}
 .pf-rows dt{font-weight:700;color:var(--muted);font-size:22px}
 .pf-rows dd{margin:0;display:flex;flex-wrap:wrap;gap:10px;color:var(--navy-900)}
-.file-chip{font-family:var(--mono);font-size:21px;padding:6px 14px;border-radius:10px;background:var(--blue-50);border:2px solid var(--blue-100);color:var(--navy-800)}
+.file-chip{font-family:var(--mono);font-size:21px;padding:6px 14px;border-radius:6px;background:var(--blue-50);border:2px solid var(--blue-100);color:var(--navy-800)}
 
 /* --- S7 통계 그래프 --- */
 .stats-left{flex:0 0 470px;display:flex;flex-direction:column;justify-content:center;gap:30px}
@@ -214,14 +214,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .stat .n{font-size:128px;line-height:.9;font-weight:800;letter-spacing:-.05em;color:var(--navy-900);font-variant-numeric:tabular-nums;min-width:170px}
 .stat .l{font-size:30px;font-weight:700;color:var(--navy-800)}
 .stat .l small{display:block;font-size:21px;font-weight:500;color:var(--muted);margin-top:4px}
-.chart{flex:1;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:24px;padding:32px 36px 22px}
+.chart{flex:1;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:6px;padding:32px 36px 22px}
 .chart h3{margin:0 0 6px;font-size:28px;color:var(--navy-900)}
 .plot{position:relative;flex:1;margin:64px 0 0 44px;border-left:2px solid var(--line)}
 .gl{position:absolute;left:0;right:0;border-top:2px dashed #E4EBF4}
 .gl span{position:absolute;left:-44px;top:-15px;font-size:20px;color:var(--muted);width:32px;text-align:right}
 .bars{position:absolute;inset:0 0 0 16px;display:grid;grid-template-columns:repeat(7,1fr);gap:18px;align-items:end}
-.bar{position:relative;height:calc(var(--v) / 2 * 100%);border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--blue-500),var(--blue-700));transition:height 1s var(--ease);transition-delay:calc(var(--i) * 90ms + .25s)}
-.bar.lo{background:linear-gradient(180deg,var(--navy-600),var(--navy-800))}
+.bar{position:relative;height:calc(var(--v) / 2 * 100%);border-radius:6px 6px 4px 4px;background:var(--blue-600);transition:height 1s var(--ease);transition-delay:calc(var(--i) * 90ms + .25s)}
+.bar.lo{background:var(--navy-600)}
 .slide:not(.in) .bar{height:0}
 .bar b{position:absolute;left:0;right:0;top:-46px;text-align:center;font-size:32px;font-weight:800;color:var(--navy-900)}
 .xl{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin:14px 0 0 60px}
@@ -249,25 +249,25 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .st2 .flow .lb-req,.st4 .flow .lb-res{opacity:1}
 .st4 .flow .packet{opacity:1;transition:opacity .4s .9s}
 .flow-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.flow-cap div{padding:16px 20px;border-radius:16px;background:#fff;border:2px solid var(--line);font-size:22px;line-height:1.45;color:var(--body)}
+.flow-cap div{padding:16px 20px;border-radius:6px;background:#fff;border:2px solid var(--line);font-size:22px;line-height:1.45;color:var(--body)}
 .flow-cap b{display:block;font-size:24px;color:var(--navy-900);margin-bottom:2px}
 
 /* --- S9 스프레드시트 탭 --- */
 .req-text{flex:0 0 600px;display:flex;flex-direction:column;gap:26px}
-.quote{margin:0;padding:24px 28px;border-radius:18px;background:#fff;border-left:6px solid var(--blue-600);font-size:27px;line-height:1.55;color:var(--navy-900)}
+.quote{margin:0;padding:24px 28px;border-radius:6px;background:#fff;border-left:6px solid var(--blue-600);font-size:27px;line-height:1.55;color:var(--navy-900)}
 .quote small{display:block;font-size:19px;font-weight:700;color:var(--blue-700);margin-bottom:6px}
-.sheet{flex:1;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 22px 50px rgba(15,37,71,.10)}
+.sheet{flex:1;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.10)}
 .sh-top{display:flex;align-items:center;gap:14px;height:62px;padding:0 22px;border-bottom:2px solid var(--line);font-size:21px;color:var(--muted)}
 .sh-top .fx{font-style:italic;font-weight:700;color:var(--navy-600)}
 .sh-top .fbox{flex:1;height:38px;border-radius:8px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;padding:0 14px;color:var(--ink);font-family:var(--mono);font-size:19px}
 .sh-grid{flex:1;overflow:hidden}
 .sh-grid table{width:100%;border-collapse:collapse;font-size:23px;table-layout:fixed}
-.sh-grid th,.sh-grid td{border:1px solid #E1E8F1;height:62px;padding:0 16px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-grid th,.sh-grid td{border:1px solid #E1E8F1;height:52px;padding:0 16px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh-grid .cl th{height:38px;background:#F1F5FA;color:var(--muted);font-weight:600;font-size:18px;text-align:center}
 .sh-grid .rn{width:56px;background:#F1F5FA;color:var(--muted);text-align:center;font-size:18px}
 .sh-grid tr.hdr td:not(.rn){background:var(--blue-50);font-weight:800;color:var(--navy-800)}
 .sh-tabs{display:flex;gap:6px;padding:10px 16px;border-top:2px solid var(--line);background:#F5F8FC}
-.sh-tabs button{font:700 22px var(--font);padding:12px 24px;border-radius:12px;border:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
+.sh-tabs button{font:700 22px var(--font);padding:12px 24px;border-radius:6px;border:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer}
 .sh-tabs button[aria-selected="true"]{background:#fff;border-color:var(--blue-200);color:var(--blue-700)}
 .sh-tabs button:hover{color:var(--navy-800)}
 .sh-tabs button:focus-visible,.pad button:focus-visible,.qa-q:focus-visible,.chk:focus-visible,.copy-btn:focus-visible,.qz-btn:focus-visible{outline:3px solid var(--blue-500);outline-offset:2px}
@@ -277,7 +277,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 /* --- S10 로그인 --- */
 .lg-stage{flex:1;display:flex;justify-content:center;align-items:center}
 .phone{width:620px}
-.inp{position:relative;height:62px;border-radius:14px;border:2px solid var(--line);background:var(--paper);display:flex;align-items:center;padding:0 20px;font-size:26px;transition:border-color .3s,box-shadow .3s}
+.inp{position:relative;height:62px;border-radius:6px;border:2px solid var(--line);background:var(--paper);display:flex;align-items:center;padding:0 20px;font-size:26px;transition:border-color .3s,box-shadow .3s}
 .inp .ph{position:absolute;left:20px;color:#93A2B8;transition:opacity .25s}
 .inp .typed{font-weight:700;color:var(--ink);letter-spacing:.02em;clip-path:inset(0 100% 0 0);transition:clip-path .7s steps(4,end)}
 .st1 .t-id,.st2 .t-pw{clip-path:inset(0 0 0 0)}
@@ -285,7 +285,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .st1:not(.st2) .inp-id,.st2:not(.st3) .inp-pw{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100)}
 .slot{display:grid;min-height:76px}
 .slot>*{grid-area:1/1}
-.okb,.chg{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:14px;font-size:23px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.okb,.chg{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:6px;font-size:23px;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .okb{background:var(--blue-50);color:var(--blue-700);border:2px solid var(--blue-200)}
 .chg{background:var(--navy-800);color:#fff}
 .okb i,.chg i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue-600);position:relative}
@@ -299,12 +299,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .two>.col{gap:16px;min-height:0}
 .two .mock{flex:1}
 .seg3{display:flex;gap:8px}
-.seg3 span{flex:1;text-align:center;padding:12px 0;border-radius:12px;border:2px solid var(--line);font-size:21px;color:var(--muted);font-weight:600}
+.seg3 span{flex:1;text-align:center;padding:12px 0;border-radius:6px;border:2px solid var(--line);font-size:21px;color:var(--muted);font-weight:600}
 .seg3 .sel{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
 .hist{border-top:2px solid var(--line);padding-top:12px}
 .hist small{display:block;font-size:19px;color:var(--muted);font-weight:600;margin-bottom:6px}
 .hrow{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;font-size:21px;padding:7px 0;color:var(--body)}
-.chip{font-size:17px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--blue-100);color:var(--blue-700)}
+.chip{font-size:17px;font-weight:700;padding:4px 12px;border-radius:6px;background:var(--blue-100);color:var(--blue-700)}
 .chip.dim{background:#EEF2F7;color:var(--muted)}
 .dt{width:100%;border-collapse:collapse;font-size:21px}
 .dt th{text-align:left;color:var(--muted);font-weight:600;font-size:19px;padding:8px 10px;border-bottom:2px solid var(--line)}
@@ -318,7 +318,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .pin i{width:22px;height:22px;border-radius:50%;border:3px solid var(--navy-600);transition:background .15s}
 .pin i.f{background:var(--navy-600)}
 .pad{display:grid;grid-template-columns:repeat(3,78px);gap:10px}
-.pad button{height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;font:700 25px var(--font);color:var(--navy-800);cursor:pointer}
+.pad button{height:58px;border-radius:6px;border:2px solid var(--line);background:#fff;font:700 25px var(--font);color:var(--navy-800);cursor:pointer}
 .pad button:hover{border-color:var(--blue-400)}
 .pad button:active{background:var(--blue-50)}
 .pin-msg{margin:0;font-size:20px;color:var(--muted);min-height:28px}
@@ -328,13 +328,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 
 /* --- S12 요구사항 5·6·7 --- */
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1;min-height:0}
-.req{display:flex;flex-direction:column;gap:16px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:30px 30px}
+.req{display:flex;flex-direction:column;gap:16px;background:#fff;border:2px solid var(--line);border-radius:6px;padding:30px 30px}
 .req h3{margin:0;font-size:32px;color:var(--navy-900);line-height:1.3}
 .req ul{margin:0;padding:0 0 0 24px;font-size:23px;line-height:1.55;color:var(--body)}
 .req li{margin-bottom:4px}
 .req .bottom{margin-top:auto}
 .sw{display:flex;gap:10px}
-.sw i{flex:1;height:64px;border-radius:12px}
+.sw i{flex:1;height:64px;border-radius:6px}
 .sw-l{display:flex;justify-content:space-between;font-size:16px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
 .typo{display:flex;align-items:baseline;gap:18px;margin-top:14px;color:var(--navy-900)}
 .typo b{font-size:44px}
@@ -342,16 +342,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 
 /* --- S13 출력 파일 --- */
 .files{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1;min-height:0}
-.file{background:#fff;border:2px solid var(--line);border-radius:24px;padding:32px 32px 28px;display:flex;flex-direction:column;gap:14px}
-.doc{width:92px;height:112px;position:relative;border-radius:10px;background:var(--navy-800);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#fff;font:800 20px var(--mono);clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%)}
+.file{background:#fff;border:2px solid var(--line);border-radius:6px;padding:32px 32px 28px;display:flex;flex-direction:column;gap:14px}
+.doc{width:92px;height:112px;position:relative;border-radius:6px;background:var(--navy-800);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;color:#fff;font:800 20px var(--mono);clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%)}
 .doc.b{background:var(--blue-600)}
 .doc.c{background:var(--blue-400)}
 .file h3{margin:10px 0 0;font-family:var(--mono);font-size:36px;color:var(--navy-900);word-break:keep-all}
 .file p{margin:0;font-size:26px;line-height:1.5;color:var(--body)}
-.dest{margin-top:auto;padding:18px 20px;border-radius:14px;background:var(--blue-50);font-size:24px;line-height:1.45;color:var(--navy-800)}
+.dest{margin-top:auto;padding:18px 20px;border-radius:6px;background:var(--blue-50);font-size:24px;line-height:1.45;color:var(--navy-800)}
 .dest b{display:block;font-size:17px;color:var(--blue-700);margin-bottom:2px}
-.tipbar{display:flex;align-items:center;gap:20px;margin-top:28px;padding:20px 28px;border-radius:18px;background:var(--navy-800);color:#fff;font-size:24px;line-height:1.45}
-.tipbar b{flex:none;padding:6px 14px;border-radius:10px;background:var(--blue-600);font-size:20px}
+.tipbar{display:flex;align-items:center;gap:20px;margin-top:28px;padding:20px 28px;border-radius:6px;background:var(--navy-800);color:#fff;font-size:24px;line-height:1.45}
+.tipbar b{flex:none;padding:6px 14px;border-radius:6px;background:var(--blue-600);font-size:20px}
 .tipbar code{font-family:var(--mono);color:var(--blue-200)}
 
 /* --- S14 간지 --- */
@@ -359,33 +359,33 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .divider .big-t{margin:16px 0 0;font-size:118px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
 .divider .sub{margin:24px 0 0;font-size:34px;color:rgba(255,255,255,.78)}
 .road{display:flex;align-items:center;gap:18px;margin-top:64px;list-style:none;padding:0}
-.road li{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;padding:18px 28px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
-.road li span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--blue-600);font-size:22px}
-.road .sep{width:44px;height:3px;background:rgba(147,197,253,.5);border-radius:2px;padding:0;border:0}
+.road li{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:700;padding:18px 28px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.road li span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:6px;background:var(--blue-600);font-size:22px}
+.road .sep{width:44px;height:3px;background:rgba(255,255,255,.5);border-radius:2px;padding:0;border:0}
 
 /* --- S15·17·18 실습 (단계 + 화면) --- */
 .prac{display:grid;grid-template-columns:780px 1fr;gap:56px;flex:1;min-height:0}
 .prac .mock{align-self:center;width:100%}
-.ex{margin-top:10px;padding:12px 16px;border-radius:12px;background:var(--blue-50);font-size:21px;line-height:1.45;color:var(--navy-800);border:2px dashed var(--blue-200)}
+.ex{margin-top:10px;padding:12px 16px;border-radius:6px;background:var(--blue-50);font-size:21px;line-height:1.45;color:var(--navy-800);border:2px dashed var(--blue-200)}
 .fill{opacity:0;transition:opacity .5s .2s}
-.st3 .gm-name .fill,.st4 .gm-ins .fill{opacity:1}
-.st3:not(.st4) .gm-name .box,.st4:not(.st5) .gm-ins .box{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100);background:#fff}
-.box.tall{height:196px;overflow:hidden;font-size:20px;line-height:1.5}
+.st3 .gm-name .fill,.st4 .gm-desc .fill,.st5 .gm-ins .fill{opacity:1}
+.st3:not(.st4) .gm-name .box,.st4:not(.st5) .gm-desc .box,.st5:not(.st6) .gm-ins .box{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100);background:#fff}
+.box.tall{height:150px;overflow:hidden;font-size:20px;line-height:1.5}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
-.tools span{padding:10px 18px;border-radius:12px;border:2px solid var(--line);font-size:21px;font-weight:600;color:var(--muted);transition:all .4s}
+.tools span{padding:10px 18px;border-radius:6px;border:2px solid var(--line);font-size:21px;font-weight:600;color:var(--muted);transition:all .4s}
 .st5 .tools .cv{background:var(--blue-600);border-color:var(--blue-600);color:#fff;box-shadow:0 0 0 4px var(--blue-100)}
-.savebtn{font-size:20px;font-weight:700;padding:8px 18px;border-radius:10px;background:#fff;border:2px solid var(--line);color:var(--muted)!important;transition:all .4s}
+.savebtn{font-size:20px;font-weight:700;padding:8px 18px;border-radius:6px;background:#fff;border:2px solid var(--line);color:var(--muted)!important;transition:all .4s}
 .st6 .savebtn{background:var(--blue-600);border-color:var(--blue-600);color:#fff!important}
 .st6 .savebtn::after{content:" 완료"}
 .st1:not(.st2) .gm-url,.st2:not(.st3) .gm-menu{box-shadow:0 0 0 4px var(--blue-100);border-color:var(--blue-500)}
-.gm-url{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:20px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy-800);transition:all .3s}
-.gm-menu{font-size:20px;font-weight:700;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy-800);transition:all .3s}
+.gm-url{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:20px;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:#fff;color:var(--navy-800);transition:all .3s}
+.gm-menu{font-size:20px;font-weight:700;padding:8px 14px;border-radius:6px;border:2px solid var(--line);background:#fff;color:var(--navy-800);transition:all .3s}
 
 /* Apps Script 편집기 */
 .ed{display:grid;grid-template-columns:230px 1fr;flex:1;min-height:0}
 .ed-side{border-right:2px solid var(--line);padding:20px 14px;background:#F8FAFD;display:flex;flex-direction:column;gap:8px}
 .ed-side small{font-size:17px;color:var(--muted);font-weight:700;padding:0 8px 6px}
-.ed-file{font-family:var(--mono);font-size:20px;padding:10px 12px;border-radius:10px;color:var(--navy-800);transition:all .4s}
+.ed-file{font-family:var(--mono);font-size:20px;padding:10px 12px;border-radius:6px;color:var(--navy-800);transition:all .4s}
 .ed-file.f-html{opacity:.25}
 .st4 .ed-file.f-html{opacity:1}
 .st4:not(.st5) .ed-file.f-html,.st4:not(.st5) .ed-file.f-gs{background:var(--blue-100)}
@@ -395,10 +395,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .ed-code{opacity:.2;transition:opacity .5s}
 .st4 .ed-code{opacity:1}
 .ed-run{display:flex;gap:10px;align-items:center;margin-left:auto}
-.ed-run span{font-size:18px!important;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;transition:all .4s}
+.ed-run span{font-size:18px!important;padding:6px 14px;border-radius:6px;border:2px solid var(--line);background:#fff;transition:all .4s}
 .st5 .ed-run .run{background:var(--blue-600);border-color:var(--blue-600);color:#fff!important}
 .st3:not(.st4) .ed-ext{background:#fff;box-shadow:0 0 0 4px var(--blue-100)}
-.ed-ext{font-size:18px!important;padding:6px 12px;border-radius:10px;transition:all .3s}
+.ed-ext{font-size:18px!important;padding:6px 12px;border-radius:6px;transition:all .3s}
 .ed-path{display:flex;gap:10px;align-items:center}
 
 /* 배포 대화상자 */
@@ -406,31 +406,31 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .dlg-row small{font-size:20px;color:var(--muted);font-weight:600}
 .dlg-row .box{min-height:52px;padding:10px 16px;font-size:21px}
 .st1:not(.st2) .d-type .box,.st2:not(.st3) .d-type .box,.st3:not(.st4) .d-exec .box,.st3:not(.st4) .d-acc .box{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100);background:#fff}
-.d-url{padding:16px 18px;border-radius:14px;background:var(--navy-800);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:19px;opacity:.25;transition:opacity .5s}
+.d-url{padding:16px 18px;border-radius:6px;background:var(--navy-800);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:19px;opacity:.25;transition:opacity .5s}
 .st5 .d-url{opacity:1}
 .d-url span{color:var(--blue-200);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .d-url b{font-family:var(--font);font-size:18px;padding:6px 12px;border-radius:8px;background:var(--blue-600);flex:none}
 .dlg-foot{display:flex;justify-content:flex-end;gap:10px}
 .st4 .dlg-foot .pbtn{box-shadow:0 0 0 4px var(--blue-100)}
-.warnbox{margin-top:14px;padding:16px 20px;border-radius:14px;background:#fff;border:2px solid var(--blue-200);font-size:21px;line-height:1.5;color:var(--navy-800)}
+.warnbox{margin-top:14px;padding:16px 20px;border-radius:6px;background:#fff;border:2px solid var(--blue-200);font-size:21px;line-height:1.5;color:var(--navy-800)}
 .warnbox b{color:var(--blue-700)}
 
 /* --- S16 요청사항 전문 --- */
 .prompt-wrap{flex-direction:column;gap:18px}
 .prompt-head{display:flex;justify-content:space-between;align-items:center}
-.copy-btn{display:inline-flex;align-items:center;gap:12px;height:62px;padding:0 28px;border-radius:16px;border:0;background:var(--blue-600);color:#fff;font:700 24px var(--font);cursor:pointer}
+.copy-btn{display:inline-flex;align-items:center;gap:12px;height:62px;padding:0 28px;border-radius:6px;border:0;background:var(--blue-600);color:#fff;font:700 24px var(--font);cursor:pointer}
 .copy-btn:hover{background:var(--blue-700)}
 .copy-btn.done{background:var(--navy-800)}
-.prompt{flex:1;min-height:0;margin:0;overflow:auto;background:#fff;border:2px solid var(--line);border-radius:20px;padding:28px 34px;font-family:var(--font);font-size:23px;line-height:1.62;color:var(--ink);white-space:pre-wrap;overscroll-behavior:contain}
+.prompt{flex:1;min-height:0;margin:0;overflow:auto;background:#fff;border:2px solid var(--line);border-radius:6px;padding:28px 34px;font-family:var(--font);font-size:23px;line-height:1.62;color:var(--ink);white-space:pre-wrap;overscroll-behavior:contain}
 .prompt::-webkit-scrollbar{width:14px}
 .prompt::-webkit-scrollbar-thumb{background:var(--blue-200);border-radius:8px;border:4px solid #fff}
 
 /* --- S19 문제 해결 아코디언 --- */
 .faq{display:flex;flex-direction:column;gap:12px;flex:1}
-.qa{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s}
+.qa{background:#fff;border:2px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .3s}
 .qa.open{border-color:var(--blue-400)}
 .qa-q{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:18px;padding:0 28px;height:84px;font-size:27px;font-weight:700;color:var(--navy-900);cursor:pointer}
-.qa-q .qn{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--blue-50);color:var(--blue-700);font-size:21px;font-weight:800}
+.qa-q .qn{flex:none;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:6px;background:var(--blue-50);color:var(--blue-700);font-size:21px;font-weight:800}
 .qa-q .pm{margin-left:auto;width:26px;height:26px;position:relative;flex:none}
 .qa-q .pm::before,.qa-q .pm::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:var(--navy-600);border-radius:2px;transition:transform .3s}
 .qa-q .pm::after{transform:rotate(90deg)}
@@ -443,8 +443,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 
 /* --- S20 체크리스트 --- */
 .checks{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:24px;flex:1;min-height:0}
-.chk{all:unset;box-sizing:border-box;display:flex;gap:24px;align-items:center;padding:30px 36px;border-radius:22px;background:#fff;border:2px solid var(--line);cursor:pointer;transition:border-color .3s,background .3s}
-.chk .bx{flex:none;width:44px;height:44px;border-radius:12px;border:3px solid var(--navy-600);position:relative;transition:background .2s}
+.chk{all:unset;box-sizing:border-box;display:flex;gap:24px;align-items:center;padding:30px 36px;border-radius:6px;background:#fff;border:2px solid var(--line);cursor:pointer;transition:border-color .3s,background .3s}
+.chk .bx{flex:none;width:44px;height:44px;border-radius:6px;border:3px solid var(--navy-600);position:relative;transition:background .2s}
 .chk[aria-pressed="true"]{border-color:var(--blue-500);background:var(--blue-50)}
 .chk[aria-pressed="true"] .bx{background:var(--blue-600);border-color:var(--blue-600)}
 .chk[aria-pressed="true"] .bx::after{content:"";position:absolute;left:12px;top:4px;width:11px;height:21px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg)}
@@ -463,10 +463,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .qz-dots i.no{background:#FCA5A5}
 .qz-q{margin:0;font-size:42px;line-height:1.32;font-weight:800;letter-spacing:-.02em;color:var(--navy-900);min-height:112px}
 .qz-opts{display:grid;gap:14px}
-.qz-opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:0 28px;height:80px;border-radius:20px;border:2px solid var(--line);background:#fff;font-size:29px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
+.qz-opt{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:0 28px;height:80px;border-radius:6px;border:2px solid var(--line);background:#fff;font-size:29px;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s}
 .qz-opt:hover:not([aria-disabled="true"]){border-color:var(--blue-400)}
 .qz-opt:focus-visible{outline:3px solid var(--blue-500);outline-offset:2px}
-.qz-opt .lt{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--blue-50);color:var(--blue-700);font-weight:800;font-size:23px}
+.qz-opt .lt{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:6px;background:var(--blue-50);color:var(--blue-700);font-weight:800;font-size:23px}
 .qz-opt.correct{border-color:var(--blue-600);background:var(--blue-50)}
 .qz-opt.correct .lt{background:var(--blue-600);color:#fff}
 .qz-opt.wrong{border-color:#FCA5A5;background:var(--bad-bg)}
@@ -476,7 +476,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .qz-fb b{color:var(--blue-700)}
 .qz-fb b.no{color:var(--bad)}
 .qz-nav{display:flex;justify-content:space-between;align-items:center}
-.qz-btn{all:unset;box-sizing:border-box;height:58px;padding:0 26px;border-radius:14px;font-size:22px;font-weight:700;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy-800)}
+.qz-btn{all:unset;box-sizing:border-box;height:58px;padding:0 26px;border-radius:6px;font-size:22px;font-weight:700;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--navy-800)}
 .qz-btn.pri{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
 .qz-btn[disabled]{opacity:.35;cursor:default}
 .qz-result{display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;flex:1}
@@ -489,41 +489,41 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 /* --- S22 마무리 --- */
 .ending{justify-content:center}
 .take{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
-.take div{padding:30px 30px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
-.take span{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--blue-600);font-weight:800;font-size:23px}
+.take div{padding:30px 30px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.take span{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:6px;background:var(--blue-600);font-weight:800;font-size:23px}
 .take b{display:block;margin-top:16px;font-size:30px;line-height:1.35}
 .take p{margin:10px 0 0;font-size:22px;line-height:1.5;color:rgba(255,255,255,.72)}
 .next-ask{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .next-ask em{font-style:normal;font-size:22px;font-weight:700;color:var(--blue-200);margin-right:6px}
-.next-ask span{font-size:22px;padding:10px 18px;border-radius:12px;background:rgba(37,99,235,.28);border:1px solid rgba(147,197,253,.3)}
+.next-ask span{font-size:22px;padding:10px 18px;border-radius:6px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.3)}
 .thanks{display:flex;justify-content:space-between;align-items:flex-end;margin-top:54px}
 .thanks b{font-size:84px;font-weight:800;letter-spacing:-.04em}
 .thanks span{font-size:30px;color:rgba(255,255,255,.7)}
 
 /* --- 실습 ② PDF 활동지 슬라이드 --- */
-.ws{position:relative;margin:0;flex:none;align-self:center;height:690px;aspect-ratio:700/990;border-radius:10px;overflow:hidden;box-shadow:0 22px 50px rgba(15,37,71,.16);border:1px solid var(--line);background:#fff}
+.ws{position:relative;margin:0;flex:none;align-self:center;height:690px;aspect-ratio:700/990;border-radius:6px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.16);border:1px solid var(--line);background:#fff}
 .ws img{display:block;width:100%;height:100%}
-.hb{position:absolute;left:3%;right:2%;border:4px solid var(--blue-500);border-radius:12px;background:rgba(59,130,246,.10);opacity:0;transition:opacity .4s var(--ease)}
+.hb{position:absolute;left:3%;right:2%;border:4px solid var(--blue-500);border-radius:6px;background:rgba(0,0,0,.10);opacity:0;transition:opacity .4s var(--ease)}
 .hb1{top:12.5%;height:19%}.hb2{top:35.5%;height:19%}.hb3{top:58%;height:23%}.hb4{top:83%;height:16%}
 .st1:not(.st2) .hb1,.st2:not(.st3) .hb2,.st3:not(.st4) .hb3,.st4 .hb4{opacity:1}
 .ws-info{flex:1;gap:20px;justify-content:center;min-width:0}
 .ws-file{display:flex;align-items:center;gap:14px;margin:0;font-size:24px;font-weight:700;color:var(--navy-900)}
 .pdf-ico{display:inline-grid;place-items:center;width:52px;height:40px;border-radius:8px;background:var(--navy-800);color:#fff;font-size:16px;font-weight:800;letter-spacing:.04em}
-.att{font-size:18px;font-weight:700;color:var(--blue-700);background:var(--blue-100);padding:4px 12px;border-radius:999px}
+.att{font-size:18px;font-weight:700;color:var(--blue-700);background:var(--blue-100);padding:4px 12px;border-radius:6px}
 .ws-tags{display:flex;gap:10px;flex-wrap:wrap}
 .ws-q{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
-.ws-q li{display:flex;gap:20px;align-items:center;padding:18px 24px;background:#fff;border:2px solid var(--line);border-radius:18px;transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s}
+.ws-q li{display:flex;gap:20px;align-items:center;padding:18px 24px;background:#fff;border:2px solid var(--line);border-radius:6px;transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s}
 .ws-q li.now{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100)}
 .ws-q p{margin:0;font-size:26px;line-height:1.45;color:var(--navy-900);font-weight:600}
 .req-panel{flex:1;gap:16px;min-width:0}
 .map{flex-direction:column;gap:14px}
 .map-head,.map-row{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch}
 .map-head span{font-size:24px;font-weight:800;color:var(--blue-700);padding:0 4px}
-.map-row>div{display:flex;align-items:center;padding:18px 24px;border-radius:16px;font-size:25px;line-height:1.4;font-weight:600;min-height:96px}
+.map-row>div{display:flex;align-items:center;padding:18px 24px;border-radius:6px;font-size:25px;line-height:1.4;font-weight:600;min-height:96px}
 .map-row .c1{background:#fff;border:2px dashed #B8C6D9;color:var(--body)}
 .map-row .c2{background:var(--blue-600);color:#fff}
 .map-row .c3{background:var(--navy-800);color:#fff}
-.map-row .c3.dim{background:#E6ECF4;color:var(--muted)}
+.map-row .c3.dim{background:#E9EAE6;color:var(--muted)}
 .map-row .ar{display:flex;align-items:center;padding:0 10px}
 .map-row .ar i{display:block;height:4px;width:100%;background:var(--blue-400);position:relative;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .map-row .ar i::after{content:"";position:absolute;right:-2px;top:-7px;border:9px solid transparent;border-left:12px solid var(--blue-400);border-right:0}
@@ -539,13 +539,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .demo-body{overflow:auto;gap:12px;padding:20px 24px;overscroll-behavior:contain}
 .dq{display:flex;flex-direction:column;gap:6px}
 .dq span{font-size:20px;line-height:1.4;font-weight:600;color:var(--navy-900)}
-.dq textarea{font:21px/1.45 var(--font);color:var(--ink);padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--paper);resize:none;height:66px}
+.dq textarea{font:21px/1.45 var(--font);color:var(--ink);padding:10px 14px;border-radius:6px;border:2px solid var(--line);background:var(--paper);resize:none;height:66px}
 .dq textarea:focus{outline:none;border-color:var(--blue-500);background:#fff;box-shadow:0 0 0 4px var(--blue-100)}
 .demo-act{flex:none;display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:2px solid var(--line)}
 .demo-msg{font-size:20px;font-weight:600;color:var(--blue-700)}
 .demo-msg.no{color:var(--bad)}
 .qtabs{display:flex;gap:8px}
-.qtabs button{flex:1;font:700 20px var(--font);padding:10px 0;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.qtabs button{flex:1;font:700 20px var(--font);padding:10px 0;border-radius:6px;border:2px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
 .qtabs button[aria-selected="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
 .qtabs button:focus-visible,.ask-chip:focus-visible,.demo-act button:focus-visible{outline:3px solid var(--blue-500);outline-offset:2px}
 .demo-tb{table-layout:fixed}
@@ -557,49 +557,49 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .demo-tb .empty{color:#9AA8BC}
 .demo-tb .chip{white-space:nowrap}
 .asks{display:flex;flex-direction:column;gap:14px}
-.ask-chip{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:18px;background:#fff;border:2px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
+.ask-chip{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:6px;background:#fff;border:2px solid var(--line);cursor:pointer;transition:border-color .2s,background .2s}
 .ask-chip:hover{border-color:var(--blue-400)}
 .ask-chip .t{flex:1;font-size:24px;line-height:1.45;color:var(--navy-900);font-weight:600}
-.ask-chip .cp{flex:none;font-size:18px;font-weight:700;color:var(--blue-700);background:var(--blue-50);padding:6px 14px;border-radius:10px}
+.ask-chip .cp{flex:none;font-size:18px;font-weight:700;color:var(--blue-700);background:var(--blue-50);padding:6px 14px;border-radius:6px}
 .ask-chip.done{border-color:var(--blue-500);background:var(--blue-50)}
 
 /* --- 완성된 웹앱 예시 화면 (W1~W3) --- */
 .live{flex-direction:column;gap:14px}
 .tour{flex:none;display:flex;align-items:center;gap:18px;min-height:50px}
 .tour-chips{display:flex;gap:8px}
-.tour-chips button{all:unset;box-sizing:border-box;height:46px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tour-chips button{all:unset;box-sizing:border-box;height:46px;padding:0 18px;border-radius:6px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tour-chips button:hover{border-color:var(--blue-400)}
 .tour-chips button[aria-current="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
-.tour-reset{all:unset;margin-left:auto;cursor:pointer;font-size:19px;font-weight:700;color:var(--blue-700);padding:10px 16px;border-radius:12px;background:var(--blue-50);white-space:nowrap}
+.tour-reset{all:unset;margin-left:auto;cursor:pointer;font-size:19px;font-weight:700;color:var(--blue-700);padding:10px 16px;border-radius:6px;background:var(--blue-50);white-space:nowrap}
 .tour-chips button:focus-visible,.tour-reset:focus-visible,.abtn:focus-visible,.alink:focus-visible,.dash-nav button:focus-visible{outline:3px solid var(--blue-500);outline-offset:2px}
-.browser{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:2px solid #C9D4E3;box-shadow:0 24px 60px rgba(15,37,71,.16);background:#fff}
+.browser{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;border:2px solid #C9D4E3;box-shadow:0 24px 60px rgba(0,0,0,.16);background:#fff}
 .br-top{flex:none;height:54px;display:flex;align-items:center;gap:18px;padding:0 20px;background:#E8EDF4;border-bottom:1px solid #C9D4E3}
 .br-dots{display:flex;gap:8px}
 .br-dots i{width:13px;height:13px;border-radius:50%;background:#C1CBD8}
-.br-url{flex:1;max-width:820px;height:34px;border-radius:17px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;font:18px var(--mono);color:#3E4E66;white-space:nowrap;overflow:hidden}
+.br-url{flex:1;max-width:820px;height:34px;border-radius:6px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;font:18px var(--mono);color:#3E4E66;white-space:nowrap;overflow:hidden}
 .br-url b{font-weight:400;color:#8592A6}
 .br-view{flex:1;min-height:0;position:relative;overflow:hidden;background:#F1F5FB}
 .scr{position:absolute;inset:0;display:none;flex-direction:column}
 .scr.on{display:flex;animation:scrIn .35s var(--ease)}
 .scr-c{align-items:center;justify-content:center;overflow:auto}
 @keyframes scrIn{from{opacity:0;transform:translateY(10px)}}
-.app-card{background:#fff;border-radius:24px;box-shadow:0 14px 36px rgba(15,37,71,.10);padding:30px 40px;width:540px}
+.app-card{background:#fff;border-radius:6px;box-shadow:0 14px 36px rgba(0,0,0,.10);padding:30px 40px;width:540px}
 .app-card.wide{width:820px;text-align:center}
 .app-logo{display:flex;align-items:center;gap:10px;color:var(--blue-700);font-weight:800;font-size:19px}
 .app-card.wide .app-logo{justify-content:center}
-.app-mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--navy-800),var(--blue-500));position:relative}
+.app-mark{width:26px;height:26px;border-radius:8px;background:var(--navy-800);position:relative}
 .app-mark::after{content:"";position:absolute;inset:7px;background:#fff;transform:rotate(45deg);border-radius:2px}
 .app-card h3{margin:8px 0 2px;font-size:32px;color:var(--navy-900);letter-spacing:-.02em}
 .app-card .sub{margin:0 0 18px;font-size:19px;line-height:1.5;color:var(--muted)}
 .af{display:block;margin-bottom:12px}
 .af span{display:block;font-size:17px;font-weight:700;color:var(--navy-800);margin-bottom:6px}
-.af input,.add-row input{box-sizing:border-box;width:100%;height:52px;border-radius:14px;border:2px solid var(--line);background:#F8FAFD;font:21px var(--font);padding:0 16px;color:var(--ink)}
+.af input,.add-row input{box-sizing:border-box;width:100%;height:52px;border-radius:6px;border:2px solid var(--line);background:#F8FAFD;font:21px var(--font);padding:0 16px;color:var(--ink)}
 .af input:focus,.add-row input:focus,.aq textarea:focus{outline:none;border-color:var(--blue-500);background:#fff;box-shadow:0 0 0 4px var(--blue-100)}
-.abtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:14px;background:var(--blue-600);color:#fff;font-size:20px;font-weight:700;cursor:pointer;white-space:nowrap}
+.abtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:6px;background:var(--blue-600);color:#fff;font-size:20px;font-weight:700;cursor:pointer;white-space:nowrap}
 .abtn:hover{background:var(--blue-700)}
 .abtn.full{width:100%;margin-top:4px}
 .abtn.ghost{background:#fff;color:var(--blue-700);border:2px solid var(--blue-200)}
-.abtn.sm{height:40px;font-size:16px;padding:0 14px;border-radius:10px}
+.abtn.sm{height:40px;font-size:16px;padding:0 14px;border-radius:6px}
 .abtn.dk{background:rgba(255,255,255,.14);color:#fff}
 .abtn.dk:hover{background:rgba(255,255,255,.24)}
 .abtn.line{background:#fff;color:var(--navy-700);border:1.5px solid var(--line)}
@@ -616,50 +616,50 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 .act-title{display:flex;align-items:center;gap:16px;margin-bottom:12px}
 .act-title h3{margin:0;font-size:28px;color:var(--navy-900)}
 .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.aq{background:#fff;border-radius:16px;border:2px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.aq{background:#fff;border-radius:6px;border:2px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .aq p{margin:0;font-size:18px;line-height:1.45;font-weight:700;color:var(--navy-900);min-height:52px}
 .aq p em{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--blue-600);color:#fff;font-size:15px;margin-right:8px;vertical-align:1px}
-.aq textarea{height:82px;resize:none;border-radius:12px;border:2px solid var(--line);background:#F8FAFD;font:18px/1.5 var(--font);padding:8px 12px;color:var(--ink)}
+.aq textarea{height:82px;resize:none;border-radius:6px;border:2px solid var(--line);background:#F8FAFD;font:18px/1.5 var(--font);padding:8px 12px;color:var(--ink)}
 .act-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 26px;background:#fff;border-top:1px solid var(--line)}
 .act-foot .amsg{margin:0 auto 0 0}
-.st-chip{display:inline-block;font-size:15px;font-weight:700;padding:4px 12px;border-radius:999px;background:#EEF2F7;color:var(--muted);white-space:nowrap}
+.st-chip{display:inline-block;font-size:15px;font-weight:700;padding:4px 12px;border-radius:6px;background:#EEF2F7;color:var(--muted);white-space:nowrap}
 .st-chip.ok{background:var(--blue-100);color:var(--blue-700)}
 .st-chip.mid{background:#E3EAF5;color:var(--navy-600)}
 .done-ico{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;background:var(--blue-600);position:relative}
 .done-ico::after{content:"";position:absolute;left:23px;top:13px;width:14px;height:28px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
 .done-list{list-style:none;margin:0 0 16px;padding:0;text-align:left;display:flex;flex-direction:column;gap:8px}
-.done-list li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:#F6F9FD;font-size:18px;color:var(--ink)}
+.done-list li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:6px;background:#F7F8F6;font-size:18px;color:var(--ink)}
 .done-list li b{flex:none;color:var(--blue-700)}
 .done-list li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dash-wrap{flex:1;min-height:0;display:grid;grid-template-columns:210px 1fr}
 .dash-nav{background:#fff;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px}
-.dash-nav button{all:unset;padding:13px 16px;border-radius:12px;font-size:19px;font-weight:700;color:var(--body);cursor:pointer}
+.dash-nav button{all:unset;padding:13px 16px;border-radius:6px;font-size:19px;font-weight:700;color:var(--body);cursor:pointer}
 .dash-nav button:hover{background:#F3F6FA}
 .dash-nav button[aria-current="true"]{background:var(--blue-50);color:var(--blue-700)}
 .dash-main{position:relative;padding:18px 24px;overflow:auto;min-height:0}
 .dpanel{display:none;flex-direction:column;gap:12px}
 .dpanel.on{display:flex}
 .stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stats4 div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px}
+.stats4 div{background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 16px}
 .stats4 small{display:block;font-size:16px;color:var(--muted);font-weight:700}
 .stats4 b{font-size:32px;color:var(--navy-900)}
-.atable{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:18px;table-layout:fixed}
+.atable{width:100%;border-collapse:collapse;background:#fff;border-radius:6px;overflow:hidden;font-size:18px;table-layout:fixed}
 .atable th{text-align:left;font-size:15px;color:var(--muted);font-weight:700;padding:10px 14px;background:#F6F9FC;border-bottom:1px solid var(--line)}
 .atable td{padding:8px 14px;height:48px;border-bottom:1px solid #EDF1F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .atable td .abtn{margin-right:6px}
 .atable tr.me td{background:#F5F9FF}
 .dq-text{margin:0;font-size:18px;line-height:1.45;font-weight:700;color:var(--navy-900)}
 .ans-list{display:flex;flex-direction:column;gap:8px}
-.ans-list div{display:flex;gap:14px;padding:10px 16px;background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:18px;line-height:1.45}
+.ans-list div{display:flex;gap:14px;padding:10px 16px;background:#fff;border:1.5px solid var(--line);border-radius:6px;font-size:18px;line-height:1.45}
 .ans-list b{flex:none;width:96px;color:var(--navy-800)}
 .ans-list .empty{color:#9AA8BC}
 .add-row{display:flex;gap:10px;align-items:center}
-.add-row input{height:46px;font-size:18px;border-radius:12px}
+.add-row input{height:46px;font-size:18px;border-radius:6px}
 .add-row input[type=number]{width:96px}
 .add-row input[type=text]{width:200px}
 .add-row .abtn{height:46px;font-size:18px}
 .add-row .amsg{margin:0 0 0 6px;font-size:16px}
-.drawer{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:2px solid var(--line);box-shadow:-16px 0 40px rgba(15,37,71,.10);padding:20px 24px;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:520px;background:#fff;border-left:2px solid var(--line);box-shadow:-16px 0 40px rgba(0,0,0,.10);padding:20px 24px;overflow:auto;transform:translateX(100%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .drawer.on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
 .drawer .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .drawer .dh b{font-size:24px;color:var(--navy-900)}
@@ -672,10 +672,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 
 /* ================= 4. 컨트롤 UI (화면 고정, 확대·축소 영향 없음) ================= */
 #progress{position:fixed;left:0;top:0;height:4px;width:0;background:var(--blue-500);z-index:60;transition:width .35s var(--ease)}
-#ui{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:6px;border-radius:999px;background:rgba(8,20,40,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);z-index:60;transition:opacity .4s;font-family:var(--font)}
+#ui{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;align-items:center;padding:6px;border-radius:6px;background:rgba(8,20,40,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);z-index:60;transition:opacity .4s;font-family:var(--font)}
 #ui.idle{opacity:.08}
 #ui:hover,#ui:focus-within{opacity:1}
-#ui button{all:unset;box-sizing:border-box;cursor:pointer;min-width:42px;height:40px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
+#ui button{all:unset;box-sizing:border-box;cursor:pointer;min-width:42px;height:40px;padding:0 14px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap}
 #ui button:hover{background:rgba(255,255,255,.14)}
 #ui button:focus-visible{outline:2px solid var(--blue-400);outline-offset:1px}
 #ui button[aria-pressed="true"]{background:var(--blue-600)}
@@ -683,7 +683,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 #ui svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #count{min-width:78px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px;color:#fff;font-weight:700}
 .sep-v{width:1px;height:22px;background:rgba(255,255,255,.2);margin:0 4px}
-#toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-20px);padding:12px 22px;border-radius:12px;background:var(--navy-800);color:#fff;font:600 15px var(--font);opacity:0;pointer-events:none;transition:all .3s;z-index:70}
+#toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-20px);padding:12px 22px;border-radius:6px;background:var(--navy-800);color:#fff;font:600 15px var(--font);opacity:0;pointer-events:none;transition:all .3s;z-index:70}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -691,120 +691,92 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--stage);font-fami
 body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
 body.rm .packet{display:none}
 
-/* ================= 6. 디자인 테마 =================
-   body 의 data-theme 값으로 전환: "clay"(클레이모피즘, 기본값) · "glass"(글래스모피즘) · "base"(처음 디자인)
-   - 아래 "표면 목록"에 클래스를 추가하면 새 카드도 테마가 적용됩니다.
-   - :where() 를 써서 선택 상태(정답, 체크, 현재 단계 등) 스타일이 테마보다 우선하도록 했습니다. */
+/* ================= 6. 담백한 평면 스타일 (그림자·그라데이션·장식 효과 없음) ================= */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.slide.active.in,#deck.back .slide.active.in{animation:none}
+.cover-grid,.gem-ico,.big-gem::before{display:none}
+.kinetic{perspective:none;font-weight:700}
+.kt-line{font-size:64px;color:var(--blue-200)}
+.kt-line.big{font-size:132px;color:#fff;margin-top:6px}
+.kt-under{height:4px;border-radius:0;width:520px}
+.cover-sub{font-size:34px}
+.cover-chips{gap:28px}
+.cover-chips li{padding:0;border:0;background:none;font-size:24px;font-weight:500;color:rgba(255,255,255,.7)}
+.sh h2{font-weight:700;letter-spacing:-.02em}
+.kicker{color:var(--muted);font-weight:600}
+.dark .kicker{color:var(--blue-200)}
+.num,.toc-list .tn{background:none!important;color:var(--navy-800);border:2px solid var(--navy-800);border-radius:50%;width:46px;height:46px;font-size:22px;font-weight:700}
+.toc-list .tn{width:60px;height:60px;font-size:28px}
+.toc-list li,.card,.mock,.sheet,.chart,.qa,.chk,.req,.part,.file,.profile,.quote{border-radius:4px}
+.pill{font-weight:600;border-radius:4px}
+.big-gem span{position:static}
+.big-gem{background:none;border:2px solid var(--navy-800);width:auto;height:auto;padding:18px 28px;border-radius:4px}
+.big-gem span{color:var(--navy-800)}
+#ui{border-radius:4px;background:#222;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ui button{border-radius:3px}
+#toast{border-radius:4px}
 
-/* --- 6-1. 클레이모피즘: 부드러운 파스텔 바탕 + 말랑한 입체 그림자 --- */
-body[data-theme="clay"]{
-  --clay-out:14px 14px 30px rgba(31,66,119,.17),-10px -10px 26px rgba(255,255,255,.95);
-  --clay-in:inset -5px -5px 12px rgba(31,66,119,.07),inset 6px 6px 12px rgba(255,255,255,.95);
-  --clay-btn:6px 6px 14px rgba(31,66,119,.25),-4px -4px 10px rgba(255,255,255,.85),inset -3px -3px 7px rgba(0,0,0,.16),inset 3px 3px 7px rgba(255,255,255,.35);
-}
-body[data-theme="clay"] #deck,
-body[data-theme="clay"] .slide:not(.dark){background:linear-gradient(160deg,#EEF2FC 0%,#E3EAF8 100%)}
-body[data-theme="clay"] .slide.dark{background:radial-gradient(900px 620px at 85% 15%,rgba(96,165,250,.32),transparent 60%),linear-gradient(140deg,#0E2142,#1B3A6E)}
-body[data-theme="clay"] :where(.card,.part,.profile,.chart,.flow-cap div,.quote,.sheet,.mock,.req,.file,.qa,.chk,.qz-opt,.toc-list li,.ws-q li,.ask-chip,.browser,.stats4 div,.prompt,.warnbox,.ws,.app-card,.tour-chips button,.map-row .c1){
-  background:#F3F6FD;border-color:transparent;border-radius:30px;box-shadow:var(--clay-out),var(--clay-in)}
-body[data-theme="clay"] :where(.tour-chips button,.qz-opt,.ask-chip,.chk,.qa){border-radius:22px}
-body[data-theme="clay"] .map-row .c1{border-style:solid;border-color:transparent}
-body[data-theme="clay"] :where(.map-row .c2,.map-row .c3,.tipbar,.m-badge,.gemcard,.big-gem){border-radius:26px;box-shadow:10px 10px 24px rgba(15,37,71,.28),-6px -6px 16px rgba(255,255,255,.7),inset -5px -5px 12px rgba(0,0,0,.18),inset 5px 5px 12px rgba(255,255,255,.22)}
-body[data-theme="clay"] :where(.pbtn,.abtn:not(.dk),.copy-btn,.qz-btn,.num,.toc-list .tn,.tour-reset,.qtabs button,.dash-nav button[aria-current="true"],.pad button,.seg3 .sel){box-shadow:var(--clay-btn);border-radius:18px}
-body[data-theme="clay"] :where(.num,.toc-list .tn){border-radius:18px}
-body[data-theme="clay"] :where(.pill,.st-chip,.chip,.file-chip){box-shadow:3px 3px 8px rgba(31,66,119,.14),-3px -3px 8px rgba(255,255,255,.9),inset 2px 2px 4px rgba(255,255,255,.6)}
-body[data-theme="clay"] :where(.box,.inp,.af input,.add-row input,.aq textarea,.dq textarea,.m-field){box-shadow:inset 4px 4px 9px rgba(31,66,119,.10),inset -4px -4px 9px rgba(255,255,255,.95);border-color:transparent}
-body[data-theme="clay"] :where(.codebox){border-radius:22px;box-shadow:inset 4px 4px 12px rgba(0,0,0,.35),inset -3px -3px 10px rgba(255,255,255,.08)}
-body[data-theme="clay"] .steplist li.now,
-body[data-theme="clay"] .ws-q li.now,
-body[data-theme="clay"] .qa.open,
-body[data-theme="clay"] .part.key,
-body[data-theme="clay"] .chk[aria-pressed="true"],
-body[data-theme="clay"] .ask-chip.done{background:#F7FAFF;border-color:transparent;box-shadow:var(--clay-out),var(--clay-in),0 0 0 4px var(--blue-200)}
-body[data-theme="clay"] .steplist li.now{border-radius:22px}
-body[data-theme="clay"] .qz-opt.correct{box-shadow:var(--clay-out),var(--clay-in),0 0 0 4px var(--blue-500)}
-body[data-theme="clay"] .qz-opt.wrong{box-shadow:var(--clay-out),var(--clay-in),0 0 0 4px #FCA5A5}
-body[data-theme="clay"] .flow .node>rect:first-child{fill:#F3F6FD;stroke:none}
-body[data-theme="clay"] .flow .node{filter:drop-shadow(10px 10px 14px rgba(31,66,119,.18)) drop-shadow(-6px -6px 10px rgba(255,255,255,.9))}
-body[data-theme="clay"] .flow .node.dk>rect:first-child{fill:var(--navy-800)}
-body[data-theme="clay"] .bar{border-radius:18px 18px 8px 8px;box-shadow:inset -4px -4px 10px rgba(0,0,0,.2),inset 4px 4px 10px rgba(255,255,255,.25),6px 6px 14px rgba(31,66,119,.2)}
-body[data-theme="clay"] :where(.take div,.road li,.cover-chips li){background:#1C3B70;border-color:transparent;border-radius:24px;box-shadow:10px 10px 22px rgba(0,0,0,.35),-5px -5px 14px rgba(255,255,255,.06),inset 3px 3px 8px rgba(255,255,255,.14),inset -3px -3px 8px rgba(0,0,0,.25)}
-body[data-theme="clay"] .cover-tag,body[data-theme="clay"] .next-ask span{border-radius:16px}
 
-/* --- 6-2. 글래스모피즘: 빛 번짐 배경 + 반투명 유리 카드 --- */
-body[data-theme="glass"] #deck,
-body[data-theme="glass"] .slide:not(.dark){background:
-  radial-gradient(640px 520px at 4% 8%,rgba(59,130,246,.62),transparent 64%),
-  radial-gradient(760px 600px at 98% 96%,rgba(29,78,216,.55),transparent 64%),
-  radial-gradient(560px 460px at 80% 4%,rgba(96,165,250,.7),transparent 62%),
-  radial-gradient(620px 480px at 34% 104%,rgba(37,99,235,.38),transparent 62%),
-  radial-gradient(420px 360px at 55% 45%,rgba(191,219,254,.55),transparent 70%),
-  linear-gradient(135deg,#D9E6FF,#EEF3FF)}
-body[data-theme="glass"] .slide.dark{background:
-  radial-gradient(760px 560px at 12% 88%,rgba(59,130,246,.5),transparent 60%),
-  radial-gradient(860px 640px at 88% 12%,rgba(96,165,250,.38),transparent 60%),
-  linear-gradient(140deg,#050F24,#0F2547)}
-body[data-theme="glass"] :where(.card,.part,.profile,.chart,.flow-cap div,.quote,.sheet,.mock,.req,.file,.qa,.chk,.qz-opt,.toc-list li,.ws-q li,.ask-chip,.browser,.stats4 div,.prompt,.warnbox,.app-card,.tour-chips button,.map-row .c1,.steplist li.now,.ag-card){
-  background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.34));border-color:rgba(255,255,255,.85);
-  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
-  box-shadow:0 14px 36px rgba(15,37,71,.14),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.3)}
-body[data-theme="glass"] .map-row .c1{border-style:solid}
-body[data-theme="glass"] :where(.mk-bar:not(.navy),.br-top,.sh-top,.sh-tabs,.ed-side,.dash-nav,.act-foot){background:rgba(255,255,255,.4)}
-body[data-theme="glass"] :where(.br-view){background:rgba(241,245,251,.45)}
-body[data-theme="glass"] :where(.box,.inp,.af input,.add-row input,.aq textarea,.dq textarea){background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9)}
-body[data-theme="glass"] :where(.tipbar,.m-badge,.map-row .c3,.codebox,.mk-bar.navy,.app-head){background:rgba(12,32,64,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-body[data-theme="glass"] :where(.map-row .c2,.gemcard,.big-gem){background:linear-gradient(135deg,rgba(37,99,235,.88),rgba(96,165,250,.72));box-shadow:0 14px 34px rgba(37,99,235,.3),inset 0 1px 0 rgba(255,255,255,.45)}
-body[data-theme="glass"] :where(.pbtn,.abtn:not(.ghost):not(.line):not(.red):not(.dk),.copy-btn,.qz-btn.pri){background:linear-gradient(135deg,rgba(29,78,216,.95),rgba(59,130,246,.85));box-shadow:0 8px 22px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.4)}
-body[data-theme="glass"] :where(.pill:not(.navy),.st-chip,.chip,.file-chip){background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9);color:var(--blue-700)}
-body[data-theme="glass"] .flow .node>rect:first-child{fill:rgba(255,255,255,.45);stroke:rgba(255,255,255,.95)}
-body[data-theme="glass"] .flow .node.dk>rect:first-child{fill:rgba(12,32,64,.85)}
-body[data-theme="glass"] .bar{background:linear-gradient(180deg,rgba(96,165,250,.95),rgba(29,78,216,.85));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px rgba(37,99,235,.25)}
-body[data-theme="glass"] .bar.lo{background:linear-gradient(180deg,rgba(31,66,119,.9),rgba(15,37,71,.9))}
-body[data-theme="glass"] .steplist li.now,
-body[data-theme="glass"] .ws-q li.now{background:rgba(255,255,255,.72);border-color:var(--blue-400);box-shadow:0 0 0 4px rgba(147,197,253,.5),0 12px 32px rgba(15,37,71,.12)}
-body[data-theme="glass"] :where(.take div,.road li,.cover-chips li,.next-ask span){background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 12px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)}
-body[data-theme="glass"] .sf{border-color:rgba(255,255,255,.7)}
-body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
 
-/* 테마 선택 버튼 */
-.theme-seg{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.08)}
-#ui .theme-seg button{height:36px;padding:0 12px;font-size:13px}
-@media (max-width:700px){#ui .lbl-txt{display:none}}
-@media print{#ui,#progress{display:none}}
+/* ================= 7. 일반 문서 스타일 (흰 바탕 · 먹색 글씨 · 주황 포인트 하나 · Pretendard) ================= */
+:root{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;--accent:#D9480F}
+#deck,.slide:not(.dark){background:#fff}
+.slide.dark{background:#222}
+mark{background:none;color:var(--accent);padding:0}
+.sh h2{font-weight:800;letter-spacing:-.02em;color:#222}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:0}
+.dark .kicker{color:#F4A97C}
+.pill{background:none;color:var(--accent);padding:0;font-weight:800;border-radius:0}
+.pill.navy{background:none;color:#222}
+.pill.gray{background:none;color:#6B6B6B}
+.dark .pill,.dark .pill.navy{color:#F4A97C}
+.num,.toc-list .tn{background:none!important;border:0;border-radius:0;width:auto;height:auto;color:var(--accent);font-weight:800}
+.toc-list .tn{font-size:44px}
+.toc-list li,.card,.part,.req,.file,.profile,.quote,.qa,.chk{background:#F7F7F5;border:0;border-radius:0}
+.packet{display:none}
+.slide.active.in,#deck.back .slide.active.in{animation:nbIn .35s ease both}
+@keyframes nbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.step{transition:opacity .35s ease,transform .35s ease;transform:translateY(8px)}
+.slide.in .rise{animation:nbIn .45s ease var(--d,0s) both}
+/* 표지 */
+.cover{padding:0}
+.cv-wrap{position:absolute;left:150px;right:150px;top:0;bottom:0}
+.cv-tag,.cv-date{position:absolute;top:100px;font-size:34px;font-weight:600;color:#555}
+.cv-date{right:0}
+.cv-title{position:absolute;top:240px;margin:0;font-weight:800;font-size:140px;line-height:1.2;letter-spacing:-.03em;color:#222}
+.cv-sub{position:absolute;top:790px;margin:0;font-size:46px;line-height:1.5;font-weight:500;color:#555}
+/* 글 직접 고치기 (E 키) */
+body.editing .slide.active{outline:4px dashed var(--accent);outline-offset:-12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.step{transform:none}}
+.steplist[style*="flex:1"] b{font-size:38px}.steplist[style*="flex:1"] p{font-size:29px;line-height:1.45}.steplist[style*="flex:1"]{gap:20px}.steplist[style*="flex:1"] li{padding:20px 24px}.steplist[style*="flex:1"] .num{font-size:30px}
+a.ext{color:var(--accent);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}a.ext:hover{background:#FFF1E8}
 </style>
 </head>
-<body data-theme="clay">
+<body>
 <div id="progress" aria-hidden="true"></div>
 <main id="deck" aria-live="polite">
 
 <!-- ============ S1 표지 ============ -->
-<section class="slide dark cover" data-title="표지" data-nofooter>
-  <div class="cover-grid" aria-hidden="true"></div>
-  <h1 class="kinetic" aria-label="제미나이 Gems로 만드는 활동지 웹앱">
-    <span class="kt-line" data-split>제미나이 Gems로 만드는</span>
-    <span class="kt-line big" data-split>활동지 웹앱</span>
-  </h1>
-  <div class="kt-under" aria-hidden="true"></div>
-  <p class="cover-sub rise" style="--d:1.6s">Google Apps Script와 스프레드시트로<br>학생 로그인, 학습 기록, 교사 대시보드까지</p>
-  <ul class="cover-chips">
-    <li class="rise" style="--d:1.85s">Gemini Gems</li>
-    <li class="rise" style="--d:1.95s">Canvas</li>
-    <li class="rise" style="--d:2.05s">Apps Script</li>
-    <li class="rise" style="--d:2.15s">Google 스프레드시트</li>
-  </ul>
+<section class="slide cover" data-title="표지" data-nofooter>
+  <div class="cv-wrap">
+    <div class="cv-tag">초등 교사 연수</div>
+    <div class="cv-date">2026. 12. 08.</div>
+    <h1 class="cv-title" aria-label="제미나이 스킬과 앱스크립트로 만드는 활동지 웹앱">제미나이 스킬과<br><mark>앱스크립트</mark>로 만드는<br>활동지 웹앱</h1>
+    <p class="cv-sub">학생 기록은 스프레드시트에 모으고,<br>코드는 제미나이 스킬로 작성합니다.</p>
+  </div>
 </section>
 
 <!-- ============ S2 목차 ============ -->
 <section class="slide" data-title="목차">
-  <header class="sh"><p class="kicker">목차</p><h2>오늘 함께 살펴볼 내용</h2></header>
+  <header class="sh"><p class="kicker">목차</p><h2>오늘 순서</h2></header>
   <div class="sb toc">
     <ol class="toc-list">
-      <li class="rise" style="--d:.10s"><span class="tn">1</span><div><b>도입</b><p>종이 활동지가 웹앱이 되면</p></div><span class="tp">03</span></li>
-      <li class="rise" style="--d:.18s"><span class="tn">2</span><div><b>Gems 이해</b><p>Gem의 구성 요소와 오늘 만들 Gem</p></div><span class="tp">04–06</span></li>
-      <li class="rise" style="--d:.26s"><span class="tn">3</span><div><b>요청사항 살펴보기</b><p>7개 요구사항과 출력 파일 3종</p></div><span class="tp">07–13</span></li>
-      <li class="rise" style="--d:.34s"><span class="tn">4</span><div><b>실습 ① Gem 만들기</b><p>이름, 요청사항, 기본 도구 Canvas 설정</p></div><span class="tp">14–16</span></li>
-      <li class="rise" style="--d:.42s"><span class="tn">5</span><div><b>실습 ② 웹앱 만들기</b><p>PDF 활동지 첨부부터 배포, 완성 화면까지</p></div><span class="tp">17–26</span></li>
-      <li class="rise" style="--d:.50s"><span class="tn">6</span><div><b>정리</b><p>문제 해결, 보안 점검, 퀴즈, 질의응답</p></div><span class="tp">27–30</span></li>
+      <li class="rise" style="--d:.10s"><span class="tn">1</span><div><b>도입</b><p>활동지 웹앱, 앱스크립트, 스프레드시트</p></div><span class="tp">03–06</span></li>
+      <li class="rise" style="--d:.18s"><span class="tn">2</span><div><b>스킬 이해</b><p>스킬이란, Gems와의 차이, 만들 스킬</p></div><span class="tp">07–11</span></li>
+      <li class="rise" style="--d:.26s"><span class="tn">3</span><div><b>요청사항 살펴보기</b><p>스킬에 적을 내용 7가지</p></div><span class="tp">12–18</span></li>
+      <li class="rise" style="--d:.34s"><span class="tn">4</span><div><b>실습 ① 스킬 만들기</b><p>스킬 만들고 저장하기</p></div><span class="tp">19–21</span></li>
+      <li class="rise" style="--d:.42s"><span class="tn">5</span><div><b>실습 ② 웹앱 만들기</b><p>활동지로 웹앱 만들고 배포하기</p></div><span class="tp">22–31</span></li>
+      <li class="rise" style="--d:.50s"><span class="tn">6</span><div><b>정리</b><p>막혔을 때, 주의할 점, 퀴즈</p></div><span class="tp">32–35</span></li>
     </ol>
   </div>
 </section>
@@ -834,56 +806,149 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<!-- ============ S4 Gem이란 (모핑) ============ -->
-<section class="slide" data-title="Gem이란">
-  <header class="sh"><p class="kicker">Gems 이해</p><h2>Gem은 지시문을 저장해 둔 나만의 Gemini</h2></header>
+<!-- ============ S3x 앱스크립트란 ============ -->
+<section class="slide" data-title="앱스크립트란">
+  <header class="sh"><p class="kicker">도입</p><h2><mark>앱스크립트</mark>(Google Apps Script)란?</h2></header>
   <div class="sb">
-    <div class="col" style="flex:1;justify-content:center;gap:34px">
-      <p class="lead">매번 같은 긴 지시문을<br>복사해서 붙여 넣던 일을</p>
-      <p class="lead step"><b style="color:var(--navy-900)">역할, 요청사항, 기본 도구</b>를<br>한 번 저장해 두면</p>
-      <p class="lead step">다음부터는 <b style="color:var(--blue-700)">짧게 요청만</b> 하면 됩니다.</p>
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt"><span class="pill navy">구글이 만든 도구</span><p>구글 계정으로 접속하는 웹 편집기에서<br>자바스크립트로 프로그램을 작성</p></div>
+      <div class="pt step"><span class="pill">구글 서비스를 움직임</span><p>스프레드시트, 문서, 드라이브, 폼 등을<br>코드로 읽고 쓰고 자동화</p></div>
+      <div class="pt step"><span class="pill gray">웹 앱으로 배포</span><p>만든 화면을 주소(URL)로 공개하면<br>누구나 웹페이지처럼 접속</p></div>
     </div>
-    <div class="gem-stage" aria-hidden="true">
-      <div class="bub b1"><span class="tagc">매번 붙여넣기</span><br>너는 구글 워크스페이스 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자야…</div>
-      <div class="bub b2"><span class="tagc">매번 붙여넣기</span><br>학생 정보, 로그인 내역, 학습 상황 시트 구조와 헤더 행을 제시하고…</div>
-      <div class="bub b3"><span class="tagc">매번 붙여넣기</span><br>초기 비밀번호는 1111, 관리자 비밀번호는 6066으로…</div>
-      <div class="gemcard">
-        <div class="gem-ico"></div>
-        <h3>앱스크립트 활용 활동지 웹 개발</h3>
-        <p>역할 및 목적 · 주요 기능 · 출력 형식 · 톤 · 기본 도구 Canvas</p>
-      </div>
-      <div class="ask">우리 반 독서 기록 활동지 웹앱을 만들어 줘.</div>
-      <div class="reply"><span>Code.gs</span><span>Index.html</span><span>설치 및 배포 가이드.md</span></div>
+    <div class="col" style="flex:0 0 780px;gap:16px">
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">교실에서 할 수 있는 일</p>
+      <ol class="steplist">
+        <li class="step"><span class="num">1</span><div><b>활동지 웹앱</b><p>학생이 입력하면 스프레드시트에 바로 기록됩니다. (오늘의 목표)</p></div></li>
+        <li class="step"><span class="num">2</span><div><b>학습 현황 대시보드</b><p>시트의 기록을 모아 한 화면으로 보여 줍니다.</p></div></li>
+        <li class="step"><span class="num">3</span><div><b>반복 업무 자동화</b><p>시트 정리, 자료 모으기 같은 반복 작업을 줄입니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3a 왜 앱스크립트인가 ============ -->
+<section class="slide" data-title="왜 앱스크립트인가">
+  <header class="sh"><p class="kicker">도입</p><h2>왜 앱스크립트로 활동지 웹앱을 만들까요?</h2></header>
+  <div class="sb" style="flex-direction:column;gap:22px">
+    <div class="parts" style="flex:1">
+      <div class="part step"><span class="num">1</span><h3>서버가 필요 없음</h3><p>구글 계정만 있으면 브라우저에서 바로 코드를 쓰고 실행합니다. 설치도 호스팅도 없습니다.</p><div class="today"><b>이용</b>script.google.com</div></div>
+      <div class="part step"><span class="num">2</span><h3>주소 하나로 접속</h3><p>웹 앱으로 배포하면 만들어지는 주소(URL)를 학생에게 안내하면 끝입니다.</p><div class="today"><b>교실에서</b>태블릿·크롬북으로 접속</div></div>
+      <div class="part step"><span class="num">3</span><h3>구글 도구와 연결</h3><p>스프레드시트, 드라이브, 문서, 클래스룸 같은 구글 도구를 코드로 바로 다룹니다.</p><div class="today"><b>오늘 연결</b>구글 스프레드시트</div></div>
+      <div class="part step key"><span class="num">4</span><h3>무료, 구글 계정 사용</h3><p>배포할 때 실행 계정과 접근 권한을 정합니다. 하루 사용 한도는 있습니다.</p><div class="today"><b>확인</b>학교 계정 정책</div></div>
+    </div>
+    <p class="note">앱스크립트(Google Apps Script)는 구글이 제공하는 자바스크립트 기반 개발 도구입니다.</p>
+  </div>
+</section>
+
+<!-- ============ S3b 왜 스프레드시트인가 ============ -->
+<section class="slide" data-title="왜 스프레드시트인가">
+  <header class="sh"><p class="kicker">도입</p><h2>학생 기록은 왜 스프레드시트에 쌓을까요?</h2></header>
+  <div class="sb">
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt"><span class="pill">데이터베이스 역할</span><p>학생 정보, 로그인 내역, 학습 기록을<br>표(행과 열)로 저장</p></div>
+      <div class="pt step"><span class="pill navy">교사가 바로 확인</span><p>정렬, 필터, 수정, 그래프를<br>익숙한 시트 화면에서 그대로</p></div>
+      <div class="pt step"><span class="pill gray">따로 준비할 것 없음</span><p>별도 데이터베이스 설치 없이<br>내 구글 드라이브에 파일 하나</p></div>
+    </div>
+    <div class="col" style="flex:0 0 760px;gap:16px">
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">셋이 함께 움직이는 방식</p>
+      <ol class="steplist">
+        <li class="step"><span class="num">1</span><div><b>학생 화면 (Index.html)</b><p>학생이 이름과 답을 입력하고 제출을 누릅니다.</p></div></li>
+        <li class="step"><span class="num">2</span><div><b>앱스크립트 (Code.gs)</b><p>입력을 받아 확인하고 시트에 쓰거나 읽어 옵니다.</p></div></li>
+        <li class="step"><span class="num">3</span><div><b>스프레드시트</b><p>학생별 기록이 쌓이고, 교사 대시보드가 이 데이터를 보여 줍니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3c 연수 흐름: 스킬로 간편하게 ============ -->
+<section class="slide" data-title="연수 흐름 스킬로 간편하게">
+  <header class="sh"><p class="kicker">스킬 이해</p><h2>코드는 제미나이 스킬이 만들어 줍니다</h2></header>
+  <div class="sb">
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt"><span class="pill navy">오늘의 목표</span><p>앱스크립트와 스프레드시트로<br><b>우리 반 활동지 웹앱</b> 만들기</p></div>
+      <div class="pt step"><span class="pill gray">어려운 점</span><p>로그인, 기록 저장, 교사 대시보드까지<br>코드를 직접 짜기에는 부담</p></div>
+      <div class="pt step"><span class="pill">해결 방법</span><p>요청사항을 <b>제미나이 스킬</b>로 저장해 두고<br>활동지만 넣어 코드를 받기</p></div>
+    </div>
+    <div class="col" style="flex:0 0 780px;gap:16px">
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">오늘 연수의 흐름</p>
+      <ol class="steplist">
+        <li class="step"><span class="num">1</span><div><b>스킬 이해</b><p>Gems가 스킬로 바뀐 내용과 스킬의 구성 요소</p></div></li>
+        <li class="step"><span class="num">2</span><div><b>스킬 만들기</b><p>활동지 웹앱 코드를 만들어 주는 스킬을 한 번 만듭니다.</p></div></li>
+        <li class="step"><span class="num">3</span><div><b>활동지 웹앱 만들기</b><p>스킬에 PDF 활동지를 넣어 Code.gs와 Index.html을 받습니다.</p></div></li>
+        <li class="step"><span class="num">4</span><div><b>앱스크립트에 붙여넣고 배포</b><p>스프레드시트와 연결해 주소를 학생에게 공유합니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3y 제미나이 스킬이란 ============ -->
+<section class="slide" data-title="제미나이 스킬이란">
+  <header class="sh"><p class="kicker">스킬 이해</p><h2>제미나이 <mark>스킬</mark>이란?</h2></header>
+  <div class="sb">
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt"><span class="pill navy">지시문을 저장하는 기능</span><p>자주 쓰는 긴 지시문을 한 번 적어 두고<br>필요할 때마다 불러 쓰기</p></div>
+      <div class="pt step"><span class="pill">채팅에서 바로 호출</span><p><b>/</b>를 입력하고 스킬 이름을 고르면 적용<br>관련 있으면 Gemini가 자동으로 적용하기도 함</p></div>
+      <div class="pt step"><span class="pill gray">이름·설명·지침</span><p>이름과 설명, 그리고 AI가 따를 지침(요청사항)을<br>적어서 만듭니다</p></div>
+    </div>
+    <div class="col" style="flex:0 0 780px;gap:16px">
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">오늘의 예</p>
+      <ol class="steplist">
+        <li class="step"><span class="num">1</span><div><b>스킬에 지침 저장</b><p>활동지 웹앱을 만드는 방법과 7가지 요청을 한 번 저장합니다.</p></div></li>
+        <li class="step"><span class="num">2</span><div><b>활동지 PDF만 넣고 요청</b><p>/ 로 스킬을 부르고 활동지를 첨부해 만들어 달라고 합니다.</p></div></li>
+        <li class="step"><span class="num">3</span><div><b>코드와 가이드를 받기</b><p>Code.gs, Index.html, 설치 및 배포 가이드가 만들어집니다.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3d Gems → 스킬 전환 ============ -->
+<section class="slide" data-title="Gems가 스킬로 바뀌었습니다">
+  <header class="sh"><p class="kicker">스킬 이해</p><h2>Gems가 Gemini <mark>스킬</mark>로 바뀌었습니다</h2></header>
+  <div class="sb">
+    <div class="col" style="flex:1;justify-content:center;gap:22px">
+      <div class="pt"><span class="pill gray">예전 · Gems</span><p>Gem 목록에서 골라 열고<br>이름·지침·지식·기본 도구를 설정</p></div>
+      <div class="pt step"><span class="pill">지금 · 스킬</span><p>어느 채팅에서나 <b>/</b> 입력 후 이름 선택<br>관련 있으면 Gemini가 자동 적용, 여러 스킬을 함께 사용</p></div>
+      <div class="pt step"><span class="pill navy">만드는 곳</span><p>Customize → Skills → Create<br>이름·설명·지침 입력 (파일은 폴더로 업로드)</p></div>
+    </div>
+    <div class="col" style="flex:0 0 780px;gap:16px">
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">전환 일정 (2026년 12월 기준)</p>
+      <ol class="steplist">
+        <li class="step"><span class="num">1</span><div><b>11월 17일</b><p>개인 계정 Gems는 읽기 전용으로 전환</p></div></li>
+        <li class="step"><span class="num">2</span><div><b>12월 17일</b><p>개인 계정 Gems 삭제, 스킬로 자동 변환</p></div></li>
+        <li class="step"><span class="num">3</span><div><b>2027년 3월 이후</b><p>비즈니스·엔터프라이즈 계정 Gems 종료</p></div></li>
+        <li class="step"><span class="num">4</span><div><b>2027년 6월 이후</b><p>교육 계정 Gems 종료, 스킬로 자동 이전 (관리자 사전 공지)</p></div></li>
+      </ol>
+      <p class="note">일정과 메뉴 이름은 계정 종류와 관리자 설정에 따라 다를 수 있습니다. 학교 계정은 스킬 사용 가능 여부를 정보 담당 선생님께 확인하세요. 출처: Gemini 앱 도움말, Google Workspace 업데이트 블로그</p>
     </div>
   </div>
 </section>
 
 <!-- ============ S5 Gem 구성 요소 ============ -->
-<section class="slide" data-title="Gem의 구성 요소">
-  <header class="sh"><p class="kicker">Gems 이해</p><h2>Gem을 만들 때 채우는 4가지</h2></header>
+<section class="slide" data-title="스킬의 구성 요소">
+  <header class="sh"><p class="kicker">스킬 이해</p><h2>스킬을 만들 때 채우는 항목</h2></header>
   <div class="sb" style="flex-direction:column;gap:22px">
     <div class="parts" style="flex:1">
-      <div class="part step"><span class="num">1</span><h3>이름</h3><p>Gem 목록에서 바로 알아볼 수 있는 이름</p><div class="today"><b>오늘 입력</b>앱스크립트 활용 활동지 웹 개발</div></div>
-      <div class="part step key"><span class="num">2</span><h3>요청사항</h3><p>역할과 목적, 주요 기능, 출력 형식, 톤을 적는 핵심 지시문</p><div class="today"><b>오늘 입력</b>7개 영역의 요구사항 전문 (16쪽)</div></div>
-      <div class="part step"><span class="num">3</span><h3>지식</h3><p>참고할 파일을 올려 두면 Gem이 함께 참고 (선택)</p><div class="today"><b>오늘 입력</b>없음. 필요할 때 학교 양식 등을 추가</div></div>
-      <div class="part step"><span class="num">4</span><h3>기본 도구</h3><p>대화를 시작할 때 자동으로 켜질 도구</p><div class="today"><b>오늘 입력</b>Canvas: 코드와 문서를 한 화면에서 확인·수정</div></div>
+      <div class="part step"><span class="num">1</span><h3>이름</h3><p>소문자와 하이픈 형식으로 자동 변환. 호출할 때 / 뒤에 입력</p><div class="today"><b>오늘 입력</b>웹앱-활동지</div></div>
+      <div class="part step"><span class="num">2</span><h3>설명</h3><p>언제 쓰는 스킬인지 한두 문장으로. Gemini가 자동 적용할 때도 참고</p><div class="today"><b>오늘 입력</b>pdf파일을 웹앱 활동지로 만들기</div></div>
+      <div class="part step key"><span class="num">3</span><h3>지침 (요청사항)</h3><p>역할과 목적, 주요 기능, 출력 형식, 톤을 적는 핵심 지시문</p><div class="today"><b>오늘 입력</b>7개 영역의 요구사항 전문 (21쪽)</div></div>
+      <div class="part step"><span class="num">4</span><h3>참고 파일 (선택)</h3><p>SKILL.md와 파일을 폴더째 업로드. 웹과 Mac 앱에서만 가능</p><div class="today"><b>오늘 입력</b>없음. 필요할 때 학교 양식 등을 추가</div></div>
     </div>
-    <p class="note">메뉴 이름과 위치는 Gemini 화면 업데이트에 따라 조금씩 다를 수 있습니다.</p>
+    <p class="note">Gems의 기본 도구(Canvas, Deep Research 등)는 스킬에서 쓸 수 없습니다. 메뉴 이름과 위치는 Gemini 화면 업데이트에 따라 조금씩 다를 수 있습니다.</p>
   </div>
 </section>
 
 <!-- ============ S6 오늘 만들 Gem ============ -->
-<section class="slide" data-title="오늘 만들 Gem">
-  <header class="sh"><p class="kicker">Gems 이해</p><h2>오늘 만들 Gem</h2></header>
+<section class="slide" data-title="오늘 만들 스킬">
+  <header class="sh"><p class="kicker">스킬 이해</p><h2>오늘 만들 스킬</h2></header>
   <div class="sb" style="flex-direction:column;justify-content:center">
     <div class="profile">
-      <div class="big-gem rise" style="--d:.15s"><span>Gemini Gem</span></div>
+      <div class="big-gem rise" style="--d:.15s"><span>Gemini 스킬</span></div>
       <div>
         <p class="pf-name rise" style="--d:.3s">앱스크립트 활용 활동지 웹 개발</p>
         <p class="pf-role rise" style="--d:.45s">구글 워크스페이스(Google Workspace) 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자</p>
         <dl class="pf-rows rise" style="--d:.6s">
           <dt>목적</dt><dd>초등학생용 학습 웹앱과 교사용 대시보드의 전체 코드, 상세 설치 가이드 제공</dd>
-          <dt>기본 도구</dt><dd><span class="pill">Canvas</span></dd>
+          <dt>스킬 이름</dt><dd><span class="pill">웹앱-활동지</span></dd>
           <dt>출력 형식</dt><dd><span class="file-chip">Code.gs</span><span class="file-chip">Index.html</span><span class="file-chip">설치 및 배포 가이드.md</span></dd>
           <dt>톤</dt><dd>전문적이고 명확하며 친절하게</dd>
         </dl>
@@ -892,34 +957,21 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
   </div>
 </section>
 
-<!-- ============ S7 숫자로 보는 요청사항 (통계 그래프) ============ -->
-<section class="slide" data-title="숫자로 보는 요청사항">
-  <header class="sh"><p class="kicker">요청사항 살펴보기</p><h2>숫자로 보는 요청사항</h2></header>
+<!-- ============ S7 스킬에 담긴 7가지 요청 ============ -->
+<section class="slide" data-title="7가지 요청사항">
+  <header class="sh"><p class="kicker">요청사항 살펴보기</p><h2>스킬에 담긴 <mark>7가지</mark> 요청</h2></header>
   <div class="sb">
-    <div class="stats-left">
-      <div class="stat"><span class="n"><span class="count" data-to="7">7</span></span><span class="l">개 영역<small>주요 기능 및 요구사항 1)~7)</small></span></div>
-      <div class="stat"><span class="n"><span class="count" data-to="12">12</span></span><span class="l">개 세부 항목<small>각 영역의 a), b) 항목 합계</small></span></div>
-      <div class="stat"><span class="n"><span class="count" data-to="3">3</span></span><span class="l">개 출력 파일<small>Code.gs, Index.html, 가이드.md</small></span></div>
-    </div>
-    <div class="chart" role="img" aria-label="영역별 세부 항목 수: DB 설계 1, 로그인·계정 2, 학습 페이지 1, 교사 대시보드 2, 백엔드·통신 2, 디자인 통일 2, 가이드·검증 2">
-      <h3>영역별 세부 항목 수</h3>
-      <p class="note">출처: 이 연수의 Gem 요청사항 원문 (a, b 항목 개수를 그대로 집계)</p>
-      <div class="plot">
-        <div class="gl" style="top:0"><span>2</span></div>
-        <div class="gl" style="top:50%"><span>1</span></div>
-        <div class="gl" style="top:100%"><span>0</span></div>
-        <div class="bars">
-          <div class="bar lo" style="--v:1;--i:0"><b>1</b></div>
-          <div class="bar" style="--v:2;--i:1"><b>2</b></div>
-          <div class="bar lo" style="--v:1;--i:2"><b>1</b></div>
-          <div class="bar" style="--v:2;--i:3"><b>2</b></div>
-          <div class="bar" style="--v:2;--i:4"><b>2</b></div>
-          <div class="bar" style="--v:2;--i:5"><b>2</b></div>
-          <div class="bar" style="--v:2;--i:6"><b>2</b></div>
-        </div>
-      </div>
-      <div class="xl"><span>① DB<br>설계</span><span>② 로그인<br>계정</span><span>③ 학습<br>페이지</span><span>④ 교사<br>대시보드</span><span>⑤ 백엔드<br>통신</span><span>⑥ 디자인<br>통일</span><span>⑦ 가이드<br>검증</span></div>
-    </div>
+    <ol class="steplist" style="flex:1">
+      <li class="step"><span class="num">1</span><div><b>데이터 저장</b><p>학생 정보, 로그인 내역, 학습 기록을 스프레드시트에 저장</p></div></li>
+      <li class="step"><span class="num">2</span><div><b>로그인과 계정</b><p>아이디는 학생 이름, 처음 비밀번호는 1111, 학생이 직접 변경</p></div></li>
+      <li class="step"><span class="num">3</span><div><b>학생 학습 페이지</b><p>학습 내용과 진행 상황을 기록하고 내 기록 확인</p></div></li>
+      <li class="step"><span class="num">4</span><div><b>교사 대시보드</b><p>비밀번호로 들어가 학생 추가·삭제, 학습 현황 확인</p></div></li>
+    </ol>
+    <ol class="steplist" style="flex:1">
+      <li class="step"><span class="num">5</span><div><b>화면과 시트 연결</b><p>버튼을 누르면 시트에 저장되고, 오류가 나면 안내 문구 표시</p></div></li>
+      <li class="step"><span class="num">6</span><div><b>보기 편한 디자인</b><p>모든 화면이 같은 색과 글꼴, 초등학생도 쉬운 큰 버튼</p></div></li>
+      <li class="step"><span class="num">7</span><div><b>설치 가이드</b><p>따라 하기 쉬운 순서별 가이드, 주의할 곳은 표시</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -927,10 +979,10 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
 <section class="slide" data-title="시스템 흐름">
   <header class="sh"><p class="kicker">요청사항 살펴보기</p><h2>웹앱은 이렇게 움직입니다</h2></header>
   <div class="sb flow-wrap">
-    <svg class="flow" viewBox="0 0 1680 500" role="img" aria-label="학생과 교사가 Index.html 화면을 쓰고, google.script.run으로 Code.gs를 호출하며, Code.gs가 스프레드시트를 읽고 씁니다.">
+    <svg class="flow" viewBox="0 0 1680 500" role="img" aria-label="학생과 교사가 Index.html 화면을 쓰고, 화면이 Code.gs에 요청을 보내며, Code.gs가 스프레드시트를 읽고 씁니다.">
       <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3B82F6"/></marker>
-        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F4277"/></marker>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E8590C"/></marker>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
       </defs>
       <!-- 연결선 -->
       <path class="edge e1" pathLength="1" d="M280,105 C360,105 360,230 438,230" marker-end="url(#arr)"/>
@@ -938,25 +990,25 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
       <path class="edge e2" pathLength="1" id="p-req" d="M742,228 L998,228" marker-end="url(#arr)"/>
       <path class="edge e3" pathLength="1" d="M1302,260 L1398,260" marker-start="url(#arr)" marker-end="url(#arr)"/>
       <path class="edge ret e4" pathLength="1" id="p-res" d="M998,300 L742,300" marker-end="url(#arr2)"/>
-      <g class="lblg lb-req"><text class="lbl mono" x="870" y="206" text-anchor="middle">google.script.run</text></g>
-      <g class="lblg lb-res"><text class="lbl" x="870" y="340" text-anchor="middle" style="fill:#1F4277">결과 반환</text></g>
+      <g class="lblg lb-req"><text class="lbl mono" x="870" y="206" text-anchor="middle">요청 보내기</text></g>
+      <g class="lblg lb-res"><text class="lbl" x="870" y="340" text-anchor="middle" style="fill:#555555">결과 반환</text></g>
       <!-- 노드 -->
       <g class="node"><rect x="0" y="40" width="280" height="130" rx="24"/><text class="t1" x="140" y="100" text-anchor="middle">학생</text><text class="t2" x="140" y="136" text-anchor="middle">태블릿·PC 브라우저</text></g>
       <g class="node"><rect x="0" y="330" width="280" height="130" rx="24"/><text class="t1" x="140" y="390" text-anchor="middle">교사</text><text class="t2" x="140" y="426" text-anchor="middle">관리자 모드</text></g>
-      <g class="node g-index"><rect x="440" y="175" width="300" height="170" rx="24"/><text class="t1 mono" x="590" y="248" text-anchor="middle" style="font-size:30px">Index.html</text><text class="t2" x="590" y="286" text-anchor="middle">화면 (HTML·CSS·JS)</text></g>
-      <g class="node dk g-code"><rect x="1000" y="175" width="300" height="170" rx="24"/><text class="t1 mono" x="1150" y="248" text-anchor="middle" style="font-size:30px">Code.gs</text><text class="t2" x="1150" y="286" text-anchor="middle">백엔드 (Apps Script)</text></g>
+      <g class="node g-index"><rect x="440" y="175" width="300" height="170" rx="24"/><text class="t1 mono" x="590" y="248" text-anchor="middle" style="font-size:30px">Index.html</text><text class="t2" x="590" y="286" text-anchor="middle">화면 (HTML)</text></g>
+      <g class="node dk g-code"><rect x="1000" y="175" width="300" height="170" rx="24"/><text class="t1 mono" x="1150" y="248" text-anchor="middle" style="font-size:30px">Code.gs</text><text class="t2" x="1150" y="286" text-anchor="middle">저장·처리 (Apps Script)</text></g>
       <g class="node g-sheet"><rect x="1400" y="60" width="280" height="400" rx="24"/><text class="t1" x="1540" y="122" text-anchor="middle" style="font-size:28px">스프레드시트</text>
         <rect class="sheetrow" x="1428" y="160" width="224" height="72" rx="12"/><text x="1540" y="205" text-anchor="middle" style="font-size:22px;font-weight:700">학생 정보</text>
         <rect class="sheetrow" x="1428" y="250" width="224" height="72" rx="12"/><text x="1540" y="295" text-anchor="middle" style="font-size:22px;font-weight:700">로그인 내역</text>
         <rect class="sheetrow" x="1428" y="340" width="224" height="72" rx="12"/><text x="1540" y="385" text-anchor="middle" style="font-size:22px;font-weight:700">학습 상황</text>
       </g>
       <!-- 데이터 점 (모션 줄이기 시 숨김) -->
-      <circle class="packet" r="9" fill="#2563EB"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-req" xlink:href="#p-req"/></animateMotion></circle>
-      <circle class="packet" r="9" fill="#1F4277"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-res" xlink:href="#p-res"/></animateMotion></circle>
+      <circle class="packet" r="9" fill="#D9480F"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-req" xlink:href="#p-req"/></animateMotion></circle>
+      <circle class="packet" r="9" fill="#555555"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#p-res" xlink:href="#p-res"/></animateMotion></circle>
     </svg>
     <div class="flow-cap">
       <div class="step"><b>① 화면</b>학생·교사는 웹앱 주소로 Index.html 화면을 엽니다.</div>
-      <div class="step"><b>② 호출</b>버튼을 누르면 google.script.run이 Code.gs 함수를 부릅니다.</div>
+      <div class="step"><b>② 요청</b>버튼을 누르면 화면이 Code.gs에 요청을 보냅니다.</div>
       <div class="step"><b>③ 저장</b>Code.gs가 스프레드시트 3개 시트를 읽고 씁니다.</div>
       <div class="step"><b>④ 응답</b>처리 결과가 다시 화면으로 돌아와 표시됩니다.</div>
     </div>
@@ -968,10 +1020,10 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
   <header class="sh"><p class="kicker">요구사항 ① 데이터베이스</p><h2>구글 스프레드시트가 데이터베이스</h2></header>
   <div class="sb">
     <div class="req-text">
-      <p class="quote"><small>요청사항 1-a</small>학생 정보, 로그인 내역, 학습 상황을 기록할 시트 구조와 헤더 행 항목을 명확히 제시합니다.</p>
+      <p class="quote"><small>요청 ① 데이터 저장</small>학생 정보, 로그인 내역, 학습 상황을 기록할 시트 구조와 헤더 행 항목을 명확히 제시합니다.</p>
       <p class="lead" style="font-size:28px">시트 이름과 헤더가 코드와 정확히 같아야 오류가 나지 않습니다.</p>
       <span class="tap-hint">아래 시트 탭을 눌러 보세요</span>
-      <p class="note" style="margin-top:auto">헤더는 이해를 돕기 위한 예시입니다. 실제 항목은 Gem이 만든 코드와 가이드를 따르세요.</p>
+      <p class="note" style="margin-top:auto">헤더는 이해를 돕기 위한 예시입니다. 실제 항목은 스킬이 만든 코드와 가이드를 따르세요.</p>
     </div>
     <div class="sheet" data-tabs>
       <div class="sh-top"><span class="fx">fx</span><span class="fbox" data-fx>이름</span></div>
@@ -1015,10 +1067,10 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
   <header class="sh"><p class="kicker">요구사항 ② 학생 로그인 및 계정 관리</p><h2>아이디는 이름, 처음 비밀번호는 1111</h2></header>
   <div class="sb">
     <ol class="steplist" style="flex:0 0 760px;justify-content:center">
-      <li class="step"><span class="num">1</span><div><b>아이디 = 학생 이름</b><p>교사가 학생을 추가하면 이름이 곧 아이디가 됩니다. (2-a)</p></div></li>
-      <li class="step"><span class="num">2</span><div><b>초기 비밀번호 1111</b><p>모든 학생이 같은 값으로 시작합니다. (2-a)</p></div></li>
-      <li class="step"><span class="num">3</span><div><b>로그인 성공, 학습 페이지로</b><p>로그인 내역은 시트에 기록됩니다. (1-a)</p></div></li>
-      <li class="step"><span class="num">4</span><div><b>학생이 직접 비밀번호 변경</b><p>로그인 후 스스로 새 비밀번호로 바꿉니다. (2-b)</p></div></li>
+      <li class="step"><span class="num">1</span><div><b>아이디 = 학생 이름</b><p>교사가 학생을 추가하면 이름이 곧 아이디가 됩니다.</p></div></li>
+      <li class="step"><span class="num">2</span><div><b>초기 비밀번호 1111</b><p>모든 학생이 같은 값으로 시작합니다.</p></div></li>
+      <li class="step"><span class="num">3</span><div><b>로그인 성공, 학습 페이지로</b><p>로그인 내역은 시트에 기록됩니다.</p></div></li>
+      <li class="step"><span class="num">4</span><div><b>학생이 직접 비밀번호 변경</b><p>로그인 후 스스로 새 비밀번호로 바꿉니다.</p></div></li>
     </ol>
     <div class="lg-stage" aria-hidden="true">
       <div class="mock phone">
@@ -1039,10 +1091,10 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
 
 <!-- ============ S11 요구사항 ③④ 화면 ============ -->
 <section class="slide" data-title="요구사항 3·4 학습 페이지와 교사 대시보드">
-  <header class="sh"><p class="kicker">요구사항 ③ 학생 학습 페이지 · ④ 교사용 대시보드</p><h2>학생은 기록하고, 교사는 한눈에 봅니다</h2></header>
+  <header class="sh"><p class="kicker">요구사항 ③ 학생 학습 페이지 · ④ 교사용 대시보드</p><h2>학생은 기록하고 교사는 확인합니다</h2></header>
   <div class="sb two">
     <div class="col step">
-      <span class="pill">③ 학습 상황 입력·조회 (3-a)</span>
+      <span class="pill">③ 학습 상황 입력·조회</span>
       <div class="mock">
         <div class="mk-bar"><b>김하늘 님, 안녕하세요</b><span>비밀번호 변경 · 로그아웃</span></div>
         <div class="mk-body">
@@ -1057,7 +1109,7 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
       </div>
     </div>
     <div class="col step">
-      <span class="pill navy">④ 비밀번호 6066 입력 시에만 접근 (4-a, 4-b)</span>
+      <span class="pill navy">④ 비밀번호 6066 입력 시에만 접근</span>
       <div class="mock dash" id="dash">
         <div class="mk-bar navy"><b>교사용 대시보드</b><span>관리자 모드</span></div>
         <div class="mk-body">
@@ -1088,83 +1140,78 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
 
 <!-- ============ S12 요구사항 ⑤⑥⑦ ============ -->
 <section class="slide" data-title="요구사항 5·6·7">
-  <header class="sh"><p class="kicker">요구사항 ⑤ 백엔드 · ⑥ 디자인 · ⑦ 가이드와 검증</p><h2>보이지 않는 곳까지 요청합니다</h2></header>
+  <header class="sh"><p class="kicker">요구사항 ⑤ 화면과 시트 연결 · ⑥ 디자인 · ⑦ 설치 가이드</p><h2>시트 연결, 디자인, 가이드</h2></header>
   <div class="sb three">
     <div class="req step">
-      <span class="pill navy">⑤ 백엔드 및 통신</span>
-      <h3>Apps Script로 API를 만들고 통신 오류를 검증</h3>
-      <ul><li>GAS로 백엔드 API 구축 (5-a)</li><li>google.script.run 통신을 정밀하게 검증 (5-b)</li></ul>
-      <pre class="codebox bottom"><span class="k">google.script.run</span>
-  .withSuccessHandler(onOk)
-  .withFailureHandler(onErr)
-  .login(name, pw);</pre>
+      <span class="pill navy">⑤ 화면과 시트 연결</span>
+      <h3>버튼을 누르면 시트에 저장되고, 오류도 알려 줍니다</h3>
+      <ul><li>저장, 로그인, 학생 관리가 시트와 정확히 연결</li><li>문제가 생기면 학생이 알 수 있게 안내 문구 표시</li></ul>
+      <p class="bottom" style="margin:0;font-size:24px;font-weight:600;color:var(--navy-800)">저장했어요! / 실패하면 "다시 눌러 주세요"</p>
     </div>
     <div class="req step">
-      <span class="pill">⑥ 디자인 및 UI/UX 통일성</span>
-      <h3>하나의 디자인 시스템으로 모든 화면을 통일</h3>
-      <ul><li>컬러 팔레트, 폰트, 버튼 레이아웃, 여백 (6-a)</li><li>초등학생과 교사 모두에게 직관적인 UI (6-b)</li></ul>
+      <span class="pill">⑥ 디자인 통일</span>
+      <h3>모든 화면의 색, 글꼴, 버튼을 똑같이</h3>
+      <ul><li>색 팔레트, 글꼴, 버튼 모양, 여백을 통일</li><li>초등학생과 교사 모두에게 쉬운 화면</li></ul>
       <div class="bottom">
-        <div class="sw"><i style="background:#0F2547"></i><i style="background:#2563EB"></i><i style="background:#60A5FA"></i><i style="background:#DBEAFE"></i><i style="background:#fff;border:2px solid #D7E2F0"></i></div>
+        <div class="sw"><i style="background:#222222"></i><i style="background:#D9480F"></i><i style="background:#BDBDB6"></i><i style="background:#F1F1EF"></i><i style="background:#fff;border:2px solid #D9D9D4"></i></div>
         <div class="typo"><b>가나다 Aa</b><span>큰 글씨, 넉넉한 버튼</span></div>
       </div>
     </div>
     <div class="req step">
-      <span class="pill">⑦ 가이드 및 코드 검증</span>
-      <h3>초보자용 가이드와 버그를 줄이는 습관</h3>
-      <ul><li>Step-by-Step 설치 및 배포 가이드.md (7-a)</li><li>내부 가상 실행으로 버그 최소화, 주의 구간에 경고 주석 (7-b)</li></ul>
-      <pre class="codebox bottom"><span class="c">// ⚠ 주의: 시트 이름을 바꾸면</span>
-<span class="c">//   아래 상수도 함께 바꾸세요.</span>
-<span class="k">const</span> SHEET_STUDENTS = '학생정보';</pre>
+      <span class="pill">⑦ 설치 가이드</span>
+      <h3>초보자도 따라 할 수 있는 순서별 가이드</h3>
+      <ul><li>설치와 배포를 단계별로 안내하는 가이드 문서</li><li>바꾸면 안 되는 곳에는 주의 표시</li></ul>
+      <p class="bottom" style="margin:0;font-size:24px;font-weight:600;color:var(--navy-800)">⚠ 시트 이름을 바꾸면 코드도 함께 바꿔요</p>
     </div>
   </div>
 </section>
 
 <!-- ============ S13 출력 파일 3종 ============ -->
 <section class="slide" data-title="출력 파일 3종">
-  <header class="sh"><p class="kicker">출력 형식</p><h2>Gem이 만들어 주는 파일 3개</h2></header>
+  <header class="sh"><p class="kicker">출력 형식</p><h2>스킬이 만들어 주는 파일 3개</h2></header>
   <div class="sb" style="flex-direction:column;gap:0">
     <div class="files">
-      <div class="file step"><div class="doc">.gs</div><h3>Code.gs</h3><p>GAS 백엔드 코드. 로그인, 기록 저장, 학생 관리 함수가 들어 있습니다.</p><div class="dest"><b>넣는 곳</b>Apps Script 편집기의 Code.gs</div></div>
-      <div class="file step"><div class="doc b">.html</div><h3>Index.html</h3><p>프론트엔드 HTML·CSS·JS 통합 코드. 학생 화면과 교사 화면이 모두 들어 있습니다.</p><div class="dest"><b>넣는 곳</b>편집기에서 새 HTML 파일 'Index'</div></div>
+      <div class="file step"><div class="doc">.gs</div><h3>Code.gs</h3><p>시트에 저장하고 불러오는 프로그램. 로그인, 기록 저장, 학생 관리가 들어 있습니다.</p><div class="dest"><b>넣는 곳</b>Apps Script 편집기의 Code.gs</div></div>
+      <div class="file step"><div class="doc b">.html</div><h3>Index.html</h3><p>학생 화면과 교사 화면을 만드는 코드가 모두 들어 있습니다.</p><div class="dest"><b>넣는 곳</b>편집기에서 새 HTML 파일 'Index'</div></div>
       <div class="file step"><div class="doc c">.md</div><h3>설치 및 배포 가이드.md</h3><p>초보자도 따라 할 수 있는 단계별 설치 문서입니다.</p><div class="dest"><b>쓰는 법</b>교사가 읽으면서 순서대로 따라 하기</div></div>
     </div>
-    <div class="tipbar step"><b>체크</b><span>HTML 파일 이름은 코드가 부르는 이름과 같아야 합니다. 예: <code>createHtmlOutputFromFile('Index')</code> → 파일 이름 <code>Index</code></span></div>
+    <div class="tipbar step"><b>체크</b><span>새 HTML 파일의 이름은 <code>Index</code>로 정확히 입력합니다.</span></div>
   </div>
 </section>
 
 <!-- ============ S14 간지 ============ -->
-<section class="slide dark divider" data-title="실습 1 Gem 만들기 시작">
+<section class="slide dark divider" data-title="실습 1 스킬 만들기 시작">
   <p class="kicker rise" style="--d:.1s">PART 2 · 실습 ①</p>
-  <p class="big-t rise" style="--d:.2s">Gem 만들기</p>
+  <p class="big-t rise" style="--d:.2s">스킬 만들기</p>
   <p class="sub rise" style="--d:.35s">구글 계정에 로그인된 크롬 브라우저를 준비해 주세요.</p>
   <ol class="road">
     <li class="rise" style="--d:.55s"><span>1</span>Gemini 접속</li><li class="sep rise" style="--d:.6s" aria-hidden="true"></li>
-    <li class="rise" style="--d:.7s"><span>2</span>이름 입력</li><li class="sep rise" style="--d:.75s" aria-hidden="true"></li>
-    <li class="rise" style="--d:.85s"><span>3</span>요청사항 붙여넣기</li><li class="sep rise" style="--d:.9s" aria-hidden="true"></li>
-    <li class="rise" style="--d:1s"><span>4</span>Canvas 선택 후 저장</li>
+    <li class="rise" style="--d:.7s"><span>2</span>이름·설명 입력</li><li class="sep rise" style="--d:.75s" aria-hidden="true"></li>
+    <li class="rise" style="--d:.85s"><span>3</span>지침 붙여넣기</li><li class="sep rise" style="--d:.9s" aria-hidden="true"></li>
+    <li class="rise" style="--d:1s"><span>4</span>Create로 저장</li>
   </ol>
 </section>
 
 <!-- ============ S15 실습 ① Gem 만들기 ============ -->
-<section class="slide" data-title="실습 1 Gem 만들기">
-  <header class="sh"><p class="kicker">실습 ① Gem 만들기</p><h2>Gem 만들기</h2></header>
+<section class="slide" data-title="실습 1 스킬 만들기">
+  <header class="sh"><p class="kicker">실습 ① 스킬 만들기</p><h2>스킬 <mark>만들기</mark></h2></header>
   <div class="sb prac">
     <ol class="steplist">
-      <li class="step"><span class="num">1</span><div><b>gemini.google.com 접속</b><p>학교 또는 개인 구글 계정으로 로그인</p></div></li>
-      <li class="step"><span class="num">2</span><div><b>Gem 관리자에서 새 Gem 만들기</b><p>왼쪽 메뉴의 Gem 관련 메뉴를 엽니다.</p></div></li>
-      <li class="step"><span class="num">3</span><div><b>이름 입력</b><p>앱스크립트 활용 활동지 웹 개발</p></div></li>
-      <li class="step"><span class="num">4</span><div><b>요청사항 붙여넣기</b><p>다음 쪽의 전문을 복사해 붙여 넣습니다.</p></div></li>
-      <li class="step"><span class="num">5</span><div><b>기본 도구: Canvas 선택</b><p>코드와 가이드를 캔버스에서 바로 확인</p></div></li>
-      <li class="step"><span class="num">6</span><div><b>저장하고 대화 시작</b><p>Gem 목록에서 언제든 다시 열 수 있습니다.</p></div></li>
+      <li class="step"><span class="num">1</span><div><b><a class="ext" href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com 접속 ↗</a></b><p>학교 또는 개인 구글 계정으로 로그인</p></div></li>
+      <li class="step"><span class="num">2</span><div><b>Customize → Skills → Create manually</b><p>왼쪽 메뉴에서 Skills를 열고 위쪽 Create를 누릅니다. 안 보이면 More</p></div></li>
+      <li class="step"><span class="num">3</span><div><b>이름 입력</b><p>웹앱-활동지</p></div></li>
+      <li class="step"><span class="num">4</span><div><b>설명 입력</b><p>pdf파일을 웹앱 활동지로 만들기</p></div></li>
+      <li class="step"><span class="num">5</span><div><b>지침 붙여넣기</b><p>다음 쪽의 전문을 복사해 붙여 넣습니다.</p></div></li>
+      <li class="step"><span class="num">6</span><div><b>Create로 저장하고 불러 쓰기</b><p>새 채팅에서 /를 입력하고 스킬 이름을 고르면 됩니다.</p></div></li>
     </ol>
     <div class="col" style="justify-content:center;gap:18px">
     <div class="mock" aria-hidden="true">
-      <div class="mk-bar"><span class="gm-url">gemini.google.com</span><span class="gm-menu">Gem 관리자</span><span class="savebtn">저장</span></div>
+      <div class="mk-bar"><span class="gm-url">gemini.google.com</span><span class="gm-menu">Customize › Skills</span><span class="savebtn">Create</span></div>
       <div class="mk-body">
-        <div class="fld gm-name"><small>이름</small><div class="box"><span class="fill">앱스크립트 활용 활동지 웹 개발</span></div></div>
-        <div class="fld gm-ins"><small>요청사항</small><div class="box tall"><span class="fill">역할 및 목적: 당신은 구글 워크스페이스(Google Workspace) 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자입니다. 초등학교 학생들을 위한 학습용 웹 애플리케이션과 교사용 대시보드를 구축하기 위한 완벽하고 오류 없는 전체 코드와 상세한 설치 가이드 문서를 제공합니다. 주요 기능 및 요구사항: 1) 데이터베이스(Google 스프레드시트) 설계 …</span></div></div>
-        <div class="fld"><small>기본 도구</small><div class="tools"><span>없음</span><span class="cv">Canvas</span></div></div>
-      </div>
+        <div class="fld gm-name"><small>이름</small><div class="box"><span class="fill">웹앱-활동지</span></div></div>
+        <div class="fld gm-desc"><small>설명</small><div class="box"><span class="fill">pdf파일을 웹앱 활동지로 만들기</span></div></div>
+        <div class="fld gm-ins"><small>지침 (요청사항)</small><div class="box tall"><span class="fill">역할 및 목적: * 당신은 구글 워크스페이스(Google Workspace) 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자입니다. * 초등학교 학생들을 위한 학습용 웹 애플리케이션과 교사용 대시보드를 구축하기 위한 완벽하고 오류 없는 전체 코드와 상세한 설치 가이드 문서를 제공합니다. 주요 기능 및 요구사항: 1) 데이터베이스(Google 스프레드시트) 설계: a) 학생 정보, 로그인 내역, 학습 상황을 기록할 시트 구조와 헤더 행 항목을 명확히 제시합 …</span></div></div>
+              </div>
     </div>
     <p class="note">메뉴 이름과 위치는 Gemini 화면 업데이트에 따라 다를 수 있습니다.</p>
     </div>
@@ -1173,16 +1220,16 @@ body[data-theme="glass"] .dark .sf{border-color:rgba(255,255,255,.14)}
 
 <!-- ============ S16 요청사항 전문 ============ -->
 <section class="slide" data-title="요청사항 전문">
-  <header class="sh"><p class="kicker">실습 ① 붙여넣을 요청사항</p><h2>요청사항 전문</h2></header>
+  <header class="sh"><p class="kicker">실습 ① 붙여넣을 지침</p><h2>요청사항 전문</h2></header>
   <div class="sb prompt-wrap">
     <div class="prompt-head">
-      <p class="note">Gem 이름: <b style="color:var(--navy-900)">앱스크립트 활용 활동지 웹 개발</b>  ·  기본 도구: <b style="color:var(--navy-900)">Canvas</b>  ·  상자 안에서 스크롤할 수 있습니다.</p>
+      <p class="note">스킬 이름: <b style="color:var(--navy-900)">웹앱-활동지</b>  ·  설명: pdf파일을 웹앱 활동지로 만들기  ·  상자 안에서 스크롤할 수 있습니다.</p>
       <button type="button" class="copy-btn" id="copyBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>요청사항 복사</span></button>
     </div>
 <pre class="prompt" id="gemPrompt" tabindex="0">역할 및 목적:
 
-당신은 구글 워크스페이스(Google Workspace) 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자입니다.
-초등학교 학생들을 위한 학습용 웹 애플리케이션과 교사용 대시보드를 구축하기 위한 완벽하고 오류 없는 전체 코드와 상세한 설치 가이드 문서를 제공합니다.
+* 당신은 구글 워크스페이스(Google Workspace) 기반 웹 개발과 교육 공학에 능통한 수석 풀스택 개발자입니다.
+* 초등학교 학생들을 위한 학습용 웹 애플리케이션과 교사용 대시보드를 구축하기 위한 완벽하고 오류 없는 전체 코드와 상세한 설치 가이드 문서를 제공합니다.
 
 주요 기능 및 요구사항:
 
@@ -1192,6 +1239,7 @@ a) 학생 정보, 로그인 내역, 학습 상황을 기록할 시트 구조와 
 2) 학생 로그인 및 계정 관리:
 a) 기본 학생 아이디는 학생 이름, 초기 비밀번호는 '1111'로 설정하는 로직을 구현합니다.
 b) 학생용 로그인 UI를 제공하며, 로그인 후 학생이 직접 비밀번호를 변경할 수 있는 기능을 포함합니다.
+c) 첨부파일의 '학생명단'으로 학생들 아이디 만들어줘.
 
 3) 학생 학습 페이지:
 a) 로그인 성공 시 학습 상황을 입력하고 조회할 수 있는 메인 화면 UI를 구현합니다.
@@ -1213,13 +1261,15 @@ a) 초보자도 따라 할 수 있는 Step-by-Step '설치 및 배포 가이드.
 b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화하고, 주의가 필요한 구간에는 주석으로 경고를 명시합니다.
 
 출력 형식:
-'Code.gs' (GAS 백엔드 코드)
-'Index.html' (프론트엔드 HTML/CSS/JS 통합 코드)
-'설치 및 배포 가이드.md' (상세 설치 문서)
+
+* '설치 및 배포 가이드.md' (상세 설치 문서)
+* 'Code.gs' (GAS 백엔드 코드)
+* 'Index.html' (프론트엔드 HTML/CSS/JS 통합 코드)
 
 톤 및 태도:
-전문적이고 명확하며 친절한 어조를 유지합니다.
-교사와 학생 모두가 사용하기 편하도록 직관적이고 안정적인 코드를 제공합니다.</pre>
+
+* 전문적이고 명확하며 친절한 어조를 유지합니다.
+* 교사와 학생 모두가 사용하기 편하도록 직관적이고 안정적인 코드를 제공합니다.</pre>
   </div>
 </section>
 
@@ -1227,7 +1277,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 <section class="slide dark divider" data-title="실습 2 웹앱 만들기 시작">
   <p class="kicker rise" style="--d:.1s">PART 3 · 실습 ②</p>
   <p class="big-t rise" style="--d:.2s">웹앱 만들기</p>
-  <p class="sub rise" style="--d:.35s">만들어 둔 Gem에 〈별빛관 비밀 친구〉(3) 활동지를 넣어 우리 반 웹앱으로 바꿉니다.</p>
+  <p class="sub rise" style="--d:.35s">만들어 둔 스킬로 〈별빛관 비밀 친구〉(3) 활동지를 우리 반 웹앱으로 바꿉니다.</p>
   <ol class="road">
     <li class="rise" style="--d:.55s"><span>1</span>PDF 첨부와 요청</li><li class="sep rise" style="--d:.6s" aria-hidden="true"></li>
     <li class="rise" style="--d:.7s"><span>2</span>Apps Script에 붙여넣기</li><li class="sep rise" style="--d:.75s" aria-hidden="true"></li>
@@ -1258,15 +1308,15 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 </section>
 
 <!-- ============ N2 실습 ② PDF 첨부하고 요청 ============ -->
-<section class="slide" data-title="실습 2 Gem에 PDF 첨부하고 요청하기">
-  <header class="sh"><p class="kicker">실습 ② 웹앱 만들기</p><h2>Gem에 PDF를 첨부하고 요청하기</h2></header>
+<section class="slide" data-title="실습 2 스킬로 PDF 첨부하고 요청하기">
+  <header class="sh"><p class="kicker">실습 ② 웹앱 만들기</p><h2>스킬을 불러 PDF를 첨부하고 요청하기</h2></header>
   <div class="sb">
     <div class="col" style="flex:0 0 640px;gap:18px">
       <ol class="steplist">
-        <li class="step"><span class="num">1</span><div><b>만든 Gem 열기</b><p>Gem 목록에서 '앱스크립트 활용 활동지 웹 개발' 선택</p></div></li>
+        <li class="step"><span class="num">1</span><div><b>새 채팅에서 스킬 불러오기</b><p>입력창에 /를 누르고 목록에서 웹앱-활동지 선택</p></div></li>
         <li class="step"><span class="num">2</span><div><b>PDF 활동지 첨부</b><p>입력창의 파일 추가(+)로 별빛관_비밀_친구_3_.pdf 업로드</p></div></li>
         <li class="step"><span class="num">3</span><div><b>오른쪽 요청문을 붙여넣고 보내기</b><p>질문 4개를 원문 그대로 쓰도록 요청합니다.</p></div></li>
-        <li class="step"><span class="num">4</span><div><b>Canvas에서 결과 확인</b><p>Code.gs, Index.html, 설치 및 배포 가이드.md</p></div></li>
+        <li class="step"><span class="num">4</span><div><b>채팅 답변에서 결과 확인</b><p>Code.gs, Index.html, 설치 및 배포 가이드.md 코드 블록</p></div></li>
       </ol>
       <p class="note" style="margin-top:auto">파일 추가 버튼의 위치와 모양은 Gemini 화면 버전에 따라 다를 수 있습니다.</p>
     </div>
@@ -1307,7 +1357,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   <header class="sh"><p class="kicker">실습 ② 웹앱 만들기</p><h2>완성한 코드를 Apps Script에 붙여넣기</h2></header>
   <div class="sb prac">
     <ol class="steplist">
-      <li class="step"><span class="num">1</span><div><b>Canvas의 최종 코드 확인</b><div class="ex">〈별빛관 비밀 친구〉(3) 웹앱: 다듬기 요청까지 반영된 최신 Code.gs와 Index.html인지 확인</div></div></li>
+      <li class="step"><span class="num">1</span><div><b>답변의 최종 코드 확인</b><div class="ex">〈별빛관 비밀 친구〉(3) 웹앱: 다듬기 요청까지 반영된 최신 Code.gs와 Index.html인지 확인</div></div></li>
       <li class="step"><span class="num">2</span><div><b>설치 및 배포 가이드.md 열어 두기</b><p>시트 이름과 첫 실행 함수를 가이드 순서대로 따릅니다.</p></div></li>
       <li class="step"><span class="num">3</span><div><b>새 스프레드시트 → 확장 프로그램 → Apps Script</b><p>시트와 연결된 스크립트 편집기가 열립니다.</p></div></li>
       <li class="step"><span class="num">4</span><div><b>Code.gs와 Index 파일에 붙여넣기</b><p>파일 추가(+) → HTML → 이름 Index</p></div></li>
@@ -1328,7 +1378,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   <header class="sh"><p class="kicker">실습 ② 웹앱 만들기</p><h2>대화로 다듬고, 배포 전에 테스트하기</h2></header>
   <div class="sb">
     <div class="col" style="flex:1;gap:16px">
-      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">Canvas에서 이어서 요청하기</p>
+      <p class="lead" style="font-size:28px;color:var(--navy-900);font-weight:700">같은 채팅에서 이어서 요청하기</p>
       <div class="asks" id="asks">
         <button type="button" class="ask-chip"><span class="t">비어 있는 문항이 있으면 최종 제출 전에 알려 주세요.</span><span class="cp">복사</span></button>
         <button type="button" class="ask-chip"><span class="t">임시 저장을 누르면 '저장했어요' 메시지와 저장 시각을 보여 주세요.</span><span class="cp">복사</span></button>
@@ -1343,7 +1393,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
         <li class="step"><span class="num">1</span><div><b>배포 → 배포 테스트로 테스트 주소 열기</b><p>정식 배포 전, 편집자만 쓰는 /dev 주소로 확인</p></div></li>
         <li class="step"><span class="num">2</span><div><b>관리자 모드에서 테스트 학생 2명 추가</b><p>6066 입력 후 예: 1번 테스트1, 2번 테스트2</p></div></li>
         <li class="step"><span class="num">3</span><div><b>학생으로 로그인해 답 저장·제출</b><p>1111로 로그인, 비밀번호 변경도 확인</p></div></li>
-        <li class="step"><span class="num">4</span><div><b>시트에 답이 쌓였는지 확인</b><p>오류는 문장 그대로 Gem에 붙여넣고 고친 코드를 다시 붙여넣기</p></div></li>
+        <li class="step"><span class="num">4</span><div><b>시트에 답이 쌓였는지 확인</b><p>오류는 문장 그대로 같은 채팅에 붙여넣고 고친 코드를 다시 붙여넣기</p></div></li>
       </ol>
     </div>
   </div>
@@ -1441,7 +1491,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 
 <!-- ============ W2 완성된 웹앱: 교사 화면 ============ -->
 <section class="slide" data-title="완성된 웹앱 교사 화면">
-  <header class="sh"><p class="kicker">실습 ② 완성된 웹앱 (예시 화면)</p><h2>교사는 대시보드에서 한눈에 확인합니다</h2></header>
+  <header class="sh"><p class="kicker">실습 ② 완성된 웹앱 (예시 화면)</p><h2>교사는 대시보드에서 확인합니다</h2></header>
   <div class="sb live">
     <div class="tour">
       <div class="tour-chips" id="tchTour"><button type="button" data-go="tlogin">1 관리자 로그인</button><button type="button" data-go="sum">2 제출 현황</button><button type="button" data-go="byq">3 문항별 보기</button><button type="button" data-go="log">4 로그인 기록</button><button type="button" data-go="mng">5 학생 관리</button></div>
@@ -1512,8 +1562,8 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
     <div class="faq" id="faq">
       <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">1</span>'Google에서 확인하지 않은 앱' 경고가 떠요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p>직접 만든 스크립트라면 고급 → (프로젝트 이름)(으)로 이동을 눌러 권한을 승인합니다. 학교 계정은 관리자 정책으로 막혀 있을 수 있으니 정보 담당 선생님께 확인하세요.</p></div></div></div>
       <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">2</span>코드를 고쳤는데 학생 화면이 그대로예요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p>웹 앱 URL은 배포된 버전을 보여 줍니다. 배포 관리 → 편집 → 새 버전으로 다시 배포하세요. 저장만 한 최신 코드는 배포 테스트 주소(<code>/dev</code>)에서 확인할 수 있습니다.</p></div></div></div>
-      <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">3</span>버튼을 눌러도 아무 반응이 없어요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p><code>google.script.run.함수이름()</code>의 이름이 Code.gs의 함수 이름과 정확히 같은지 확인합니다. 브라우저 개발자 도구(F12) 콘솔의 오류 문장을 그대로 Gem에 붙여 넣고 수정을 요청하세요.</p></div></div></div>
-      <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">4</span>날짜 칸이 비거나 목록이 안 불러와져요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p>서버 함수가 날짜(Date) 객체를 그대로 돌려주면 화면에 전달되지 않을 수 있습니다. "날짜는 문자열로 바꿔서 반환해 줘"라고 Gem에 요청하세요.</p></div></div></div>
+      <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">3</span>버튼을 눌러도 아무 반응이 없어요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p><code>google.script.run.함수이름()</code>의 이름이 Code.gs의 함수 이름과 정확히 같은지 확인합니다. 브라우저 개발자 도구(F12) 콘솔의 오류 문장을 그대로 같은 채팅에 붙여 넣고 수정을 요청하세요.</p></div></div></div>
+      <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">4</span>날짜 칸이 비거나 목록이 안 불러와져요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p>서버 함수가 날짜(Date) 객체를 그대로 돌려주면 화면에 전달되지 않을 수 있습니다. "날짜는 문자열로 바꿔서 반환해 줘"라고 요청하세요.</p></div></div></div>
       <div class="qa"><button type="button" class="qa-q" aria-expanded="false"><span class="qn">5</span>시트를 찾을 수 없다는 오류가 나요<span class="pm" aria-hidden="true"></span></button><div class="qa-a"><div><p>코드에 적힌 시트 이름과 실제 탭 이름이 띄어쓰기까지 같은지 확인합니다. 가이드에 시트를 자동으로 만드는 초기 설정 함수가 있다면 먼저 실행하세요.</p></div></div></div>
     </div>
     <span class="tap-hint">질문을 눌러 답을 펼쳐 보세요</span>
@@ -1539,14 +1589,14 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   <header class="sh"><p class="kicker">확인 퀴즈</p><h2>오늘 내용, 얼마나 기억하시나요?</h2></header>
   <div class="sb quiz" id="quiz">
     <div class="qz-body col" style="gap:22px">
-      <div class="qz-head"><span id="qzNo">문제 1 / 4</span><span class="qz-dots" id="qzDots" aria-hidden="true"></span></div>
+      <div class="qz-head"><span id="qzNo">문제 1 / 5</span><span class="qz-dots" id="qzDots" aria-hidden="true"></span></div>
       <p class="qz-q" id="qzQ"></p>
       <div class="qz-opts" id="qzOpts" role="group" aria-label="보기"></div>
       <p class="qz-fb" id="qzFb" role="status"></p>
       <div class="qz-nav"><button type="button" class="qz-btn" id="qzPrev">이전 문제</button><button type="button" class="qz-btn pri" id="qzNext">다음 문제</button></div>
     </div>
     <div class="qz-result">
-      <div class="score"><span id="qzScore">0</span><small> / 4</small></div>
+      <div class="score"><span id="qzScore">0</span><small> / 5</small></div>
       <p id="qzMsg"></p>
       <button type="button" class="qz-btn pri" id="qzRetry">다시 풀기</button>
     </div>
@@ -1556,10 +1606,10 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 <!-- ============ S22 마무리 ============ -->
 <section class="slide dark ending" data-title="마무리">
   <p class="kicker rise" style="--d:.05s">정리</p>
-  <p class="big-t rise" style="--d:.15s;margin:12px 0 0;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.15">한 번 만든 Gem으로<br>활동지 웹앱을 계속 만들 수 있습니다</p>
+  <p class="big-t rise" style="--d:.15s;margin:12px 0 0;font-size:84px;font-weight:800;letter-spacing:-.04em;line-height:1.15">스킬을 한 번 만들어 두면<br>다른 활동지에도 쓸 수 있습니다</p>
   <div class="take">
-    <div class="rise" style="--d:.4s"><span>1</span><b>Gem에 요청사항을 저장</b><p>역할, 7개 요구사항, 출력 형식, 톤, 기본 도구 Canvas</p></div>
-    <div class="rise" style="--d:.55s"><span>2</span><b>Canvas에서 파일 3개 받기</b><p>Code.gs, Index.html, 설치 및 배포 가이드.md</p></div>
+    <div class="rise" style="--d:.4s"><span>1</span><b>스킬에 지침을 저장</b><p>역할, 7개 요구사항, 출력 형식, 톤. 필요할 때 /로 호출</p></div>
+    <div class="rise" style="--d:.55s"><span>2</span><b>채팅에서 파일 3개 받기</b><p>Code.gs, Index.html, 설치 및 배포 가이드.md</p></div>
     <div class="rise" style="--d:.7s"><span>3</span><b>스프레드시트 + Apps Script로 배포</b><p>코드를 고치면 새 버전으로 다시 배포</p></div>
   </div>
   <div class="next-ask rise" style="--d:.9s"><em>다음에 요청해 볼 것</em><span>"학습 기록에 별점 칸 추가해 줘"</span><span>"교과별 탭으로 나눠 줘"</span><span>"교사 화면에 엑셀 내보내기 버튼 추가해 줘"</span></div>
@@ -1573,10 +1623,6 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   <button type="button" id="btnPrev" aria-label="이전 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
   <span id="count" aria-live="polite">01 / 22</span>
   <button type="button" id="btnNext" aria-label="다음 (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-  <span class="sep-v" aria-hidden="true"></span>
-  <button type="button" id="btnMotion" aria-pressed="false" title="모션 줄이기 (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span class="lbl-txt">모션 줄이기</span></button>
-  <span class="sep-v" aria-hidden="true"></span>
-  <div class="theme-seg" role="group" aria-label="디자인 선택 (T)"><button type="button" data-theme-set="base" aria-pressed="false">기본</button><button type="button" data-theme-set="clay" aria-pressed="true">클레이</button><button type="button" data-theme-set="glass" aria-pressed="false">글래스</button></div>
   <span class="sep-v" aria-hidden="true"></span>
   <button type="button" id="btnFs" title="전체화면 (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl-txt">전체화면</span></button>
 </nav>
@@ -1596,11 +1642,11 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   var total = slides.length;
   var cur = -1;
   var token = 0;
-  var BRAND = '제미나이 Gems × Apps Script 활동지 웹앱';
+  var BRAND = '제미나이 스킬 × Apps Script 활동지 웹앱';
   var data = slides.map(function (s) { return { steps: Array.prototype.slice.call(s.querySelectorAll('.step')), shown: 0 }; });
 
   var $ = function (id) { return document.getElementById(id); };
-  var ui = { prev: $('btnPrev'), next: $('btnNext'), count: $('count'), motion: $('btnMotion'), fs: $('btnFs'), bar: $('progress'), box: $('ui') };
+  var ui = { prev: $('btnPrev'), next: $('btnNext'), count: $('count'), fs: $('btnFs'), bar: $('progress'), box: $('ui') };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
@@ -1646,7 +1692,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
     var d = data[i], s = slides[i];
     d.steps.forEach(function (el, k) {
       el.classList.toggle('on', k < d.shown);
-      el.classList.toggle('now', k === d.shown - 1);
+      el.classList.remove('now');   // 자동 표시이므로 마지막 단계 강조 없음
     });
     for (var k = 1; k <= d.steps.length; k++) s.classList.toggle('st' + k, k <= d.shown);
   }
@@ -1662,7 +1708,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
     var changed = cur !== n;
     cur = n;
     var len = data[n].steps.length;
-    data[n].shown = typeof stepTo === 'number' ? clamp(stepTo, 0, len) : (toEnd ? len : 0);
+    data[n].shown = len;   // 단계는 클릭 없이 슬라이드가 열리면 모두 표시
     applySteps(n);
     if (changed || !s.classList.contains('active')) {
       s.classList.remove('in');
@@ -1676,22 +1722,20 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 
   function next() {
     var d = data[cur];
-    if (d.shown < d.steps.length) { d.shown++; applySteps(cur); update(); }
-    else if (cur < total - 1) go(cur + 1, false);
+    if (cur < total - 1) go(cur + 1, false);
   }
   function prev() {
     var d = data[cur];
-    if (d.shown > 0) { d.shown--; applySteps(cur); update(); }
-    else if (cur > 0) go(cur - 1, true);
+    if (cur > 0) go(cur - 1, true);
   }
 
   function update() {
     var d = data[cur];
     ui.count.textContent = pad(cur + 1) + ' / ' + pad(total);
     ui.bar.style.width = ((cur + 1) / total * 100) + '%';
-    ui.prev.disabled = cur === 0 && d.shown === 0;
-    ui.next.disabled = cur === total - 1 && d.shown >= d.steps.length;
-    var h = '#' + (cur + 1) + (d.shown ? '-' + d.shown : '');
+    ui.prev.disabled = cur === 0;
+    ui.next.disabled = cur === total - 1;
+    var h = '#' + (cur + 1);
     if (location.hash !== h) {
       try { history.replaceState(null, '', h); } catch (e) { lastHash = h; location.hash = h; }
     }
@@ -1707,7 +1751,7 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   window.addEventListener('hashchange', function () {
     if (location.hash === lastHash) { lastHash = ''; return; }
     var p = parseHash();
-    if (p && (p.n !== cur || p.st !== data[cur].shown)) go(p.n, false, p.st);
+    if (p && p.n !== cur) go(p.n, false);
   });
 
   /* ---------- 6. 진입 효과: 숫자 카운트업 등 ---------- */
@@ -1735,6 +1779,25 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   }
 
   /* ---------- 7. 키보드·터치·버튼 ---------- */
+  /* ---------- 글 직접 고치기: E 로 켜고 Esc 로 끕니다 (새로고침하면 원래대로) ---------- */
+  (function () {
+    var on = false;
+    function setEdit(v) {
+      on = v;
+      document.designMode = v ? 'on' : 'off';
+      document.body.classList.toggle('editing', v);
+      toast(v ? '편집 모드: 글을 눌러 고치세요. Esc로 종료' : '편집 모드 종료');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (on) {
+        e.stopImmediatePropagation();
+        if (e.key === 'Escape') { e.preventDefault(); setEdit(false); }
+        return;
+      }
+      if ((e.key === 'e' || e.key === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target.closest && e.target.closest('input, textarea'))) { e.preventDefault(); setEdit(true); }
+    });
+  })();
+
   document.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target;
@@ -1751,14 +1814,12 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
       case 'Home': e.preventDefault(); go(0); break;
       case 'End': e.preventDefault(); go(total - 1, true); break;
       case 'f': case 'F': toggleFS(); break;
-      case 'm': case 'M': setRM(!reduced(), true); break;
-      case 't': case 'T': setTheme(THEMES[(THEMES.indexOf(document.body.getAttribute('data-theme')) + 1) % THEMES.length], true); break;
     }
   });
 
   // 마우스로 누른 버튼은 포커스를 풀어, 이후 스페이스바가 슬라이드 이동으로 동작하게 함
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('button');
+    var b = e.target.closest && e.target.closest('button, a.ext');
     if (b && e.detail > 0) b.blur();
   });
 
@@ -1774,7 +1835,6 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
   ui.prev.addEventListener('click', prev);
   ui.next.addEventListener('click', next);
   ui.fs.addEventListener('click', toggleFS);
-  ui.motion.addEventListener('click', function () { setRM(!reduced(), true); });
 
   var idleTimer;
   function wake() {
@@ -1797,32 +1857,6 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
       if (r && r.catch) r.catch(function () {});
     } catch (err) { /* 지원하지 않는 브라우저는 무시 */ }
   }
-
-  /* ---------- 9. 모션 줄이기 ---------- */
-  function setRM(on, save) {
-    document.body.classList.toggle('rm', on);
-    ui.motion.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (save) { try { localStorage.setItem('gems-deck-rm', on ? '1' : '0'); } catch (e) {} toast(on ? '모션 줄이기 켜짐' : '모션 줄이기 꺼짐'); }
-  }
-  (function initRM() {
-    var saved = null;
-    try { saved = localStorage.getItem('gems-deck-rm'); } catch (e) {}
-    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    setRM(saved !== null ? saved === '1' : !!(mq && mq.matches), false);
-  })();
-
-  /* ---------- 9-1. 디자인 테마 (기본 · 클레이모피즘 · 글래스모피즘) ---------- */
-  var THEMES = ['base', 'clay', 'glass'];
-  var THEME_NAMES = { base: '기본', clay: '클레이모피즘', glass: '글래스모피즘' };
-  var themeBtns = document.querySelectorAll('[data-theme-set]');
-  function setTheme(t, save) {
-    if (THEMES.indexOf(t) < 0) t = 'clay';
-    document.body.setAttribute('data-theme', t);
-    Array.prototype.forEach.call(themeBtns, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === t ? 'true' : 'false'); });
-    if (save) { try { localStorage.setItem('gems-deck-theme', t); } catch (e) {} toast('디자인: ' + THEME_NAMES[t]); }
-  }
-  Array.prototype.forEach.call(themeBtns, function (b) { b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set'), true); }); });
-  (function initTheme() { var saved = null; try { saved = localStorage.getItem('gems-deck-theme'); } catch (e) {} setTheme(saved || 'clay', false); })();
 
   var toastTimer;
   function toast(msg) {
@@ -1947,12 +1981,14 @@ b) 코드를 제공하기 전 내부 가상 실행을 통해 버그를 최소화
 
   /* (6) 퀴즈 — 21번 슬라이드. 문항은 아래 배열만 고치면 됩니다. (a = 정답 보기 번호, 0부터) */
   var QUIZ = [
+    { q: '예전 Gems를 대신해 Gemini 앱에 들어온 기능과 불러 쓰는 방법은?', o: ['Gem 관리자에서 Gem을 골라 연다', '스킬을 만들고 채팅에서 / 를 입력해 이름을 고른다', '기본 도구 Canvas를 켜 둔다'], a: 1,
+      e: 'Gems는 스킬로 바뀌었습니다. 어느 채팅에서나 / 를 입력하고 스킬 이름을 고르면 됩니다.' },
     { q: '학생 계정의 기본 아이디와 초기 비밀번호는?', o: ['학번 / 0000', '학생 이름 / 1111', '이메일 주소 / 1234'], a: 1,
-      e: '요청사항 2-a: 기본 아이디는 학생 이름, 초기 비밀번호는 1111입니다.' },
+      e: '기본 아이디는 학생 이름, 초기 비밀번호는 1111입니다.' },
     { q: '교사용 대시보드(관리자 모드)에 들어가는 비밀번호는?', o: ['1111', '6066', '0000'], a: 1,
-      e: '요청사항 4-a: 비밀번호 6066을 입력했을 때만 관리자 화면이 열립니다.' },
-    { q: 'Index.html 화면에서 Code.gs의 함수를 부를 때 쓰는 것은?', o: ['fetch(\'/api/login\')', 'google.script.run', 'document.write()'], a: 1,
-      e: '요청사항 5-b: google.script.run으로 프론트엔드와 백엔드가 통신합니다.' },
+      e: '비밀번호 6066을 입력했을 때만 관리자 화면이 열립니다.' },
+    { q: '학생 정보, 로그인 내역, 학습 기록은 어디에 쌓이나요?', o: ['교사 컴퓨터의 바탕화면 폴더', '구글 스프레드시트의 시트 3개', '학생 각자의 USB'], a: 1,
+      e: '앱스크립트가 구글 스프레드시트의 학생정보, 로그인기록, 학습기록 시트에 저장합니다.' },
     { q: '코드를 고쳤는데 웹 앱 주소의 화면이 그대로라면?', o: ['브라우저를 여러 번 새로고침한다', '배포 관리에서 새 버전으로 다시 배포한다', '스프레드시트 파일 이름을 바꾼다'], a: 1,
       e: '웹 앱 URL은 배포된 버전을 보여 줍니다. 배포 관리 → 편집 → 새 버전으로 배포하세요.' }
   ];
